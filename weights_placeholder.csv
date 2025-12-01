@@ -1,0 +1,4 @@
+op,w2,w4,notes
+E,1.0,1.0,Proton-electric normalization convention
+M,0.90,0.95,Placeholder; replace with Au-kernel-tabulated weights
+Z,0.85,0.92,Placeholder; replace with Au-kernel-tabulated weights

@@ -1,0 +1,1300 @@
+% !TEX program = pdflatex
+% ===================================================================
+% Nucleon Surface–Area Invariant in QMU: A Toroidal Ledger, Experiments, and Predictions
+% (Final revision with full neutron integration; fixes include ρ₂,min = 2√2 σ, √κ in sphere map, domains, and neutron magnetic/weak ledgers)
+% ===================================================================
+\documentclass[11pt]{article}
+\pdfminorversion=7
+
+% ===================================================================
+% PACKAGES
+% ===================================================================
+% --- Page Layout ---
+\usepackage[margin=1in]{geometry}
+
+% --- Typography & Fonts ---
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[affil-it]{authblk}
+
+% --- Math & Symbols ---
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{bm}
+\usepackage{mathtools}
+
+% --- Graphics & Tables ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{tcolorbox}
+% --- Utilities ---
+\usepackage{siunitx}
+\sisetup{
+  mode=match,
+  propagate-math-font=true,
+  reset-math-version=false,
+  reset-text-family=false,
+  reset-text-series=false,
+  reset-text-shape=false,
+  text-family-to-math=true,
+  text-series-to-math=true,
+  uncertainty-mode=separate
+}
+
+% --- Hyperlinks & Referencing ---
+\usepackage{hyperref}
+\usepackage{cleveref}
+\hypersetup{
+  hypertexnames=false,
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% ===================================================================
+% MACROS: QMU LEDGER & NOTATION
+% ===================================================================
+
+% --- Core QMU base units/quantities (ledger names) ---
+\newcommand{\lamC}{{\lambda_{C}}}   % Quantum length (electron Compton wavelength)
+\newcommand{\Fq}{{F_{q}}}           % Quantum frequency
+\newcommand{\me}{{m_{e}}}           % Electron mass
+\newcommand{\ee}{{e^{2}}}              % Electrostatic charge squared (QMU)
+
+% Magnetic-charge capacities (Canon)
+\newcommand{\eemaxsq}{{e_{emax}}^{2}}    % Electron magnetic-charge capacity
+\newcommand{\epmaxsq}{{e_{pmax}}^{2}}    % Proton magnetic-charge capacity = chrg_p
+\newcommand{\enmaxsq}{{e_{nmax}}^{2}}    % Neutron magnetic-charge capacity
+
+\newcommand{\chrgp}{\epmaxsq}            % Canon: chrg_p equals e_{pmax}^2
+\newcommand{\AU}{A_{\mathrm u}}          % Aether Unit macro
+\newcommand{\alphaQ}{\alpha}             % Fine-structure symbol (parameterized via QMU relations)
+
+% --- Canonical ratios / species constants ---
+\newcommand{\etac}{{\eta_{c}}}              % \ee/\eemaxsq
+\newcommand{\pfs}{p}                       % Proton fine-structure p = \ee/(8π e_{pmax}^2)
+\newcommand{\nfs}{n}                       % Neutron fine-structure n = \ee/(8π e_{nmax}^2)
+
+\newcommand{\mup}{{\mu_{p}}}                % m_p/m_e (unused symbol name retained)
+\newcommand{\mpart}{{m_{p}}}                % Proton mass
+\newcommand{\npart}{{m_{n}}}                % Neutron mass
+
+% --- Toroidal geometry (dimensionless radii & invariants) ---
+\newcommand{\Rmaj}{\mathcal{R}}           % Major radius / \lamC
+\newcommand{\rmin}{\mathcal{r}}           % Minor radius / \lamC
+\newcommand{\XiShape}{\Xi}                 % Aspect ratio = \Rmaj/\rmin
+
+\newcommand{\sigmap}{{\sigma_{p}}}          % Proton area invariant (leng^2): (R r)/\lamC^2
+\newcommand{\sigman}{{\sigma_{n}}}          % Neutron area invariant (leng^2)
+
+% --- Dimensionless momentum-transfer variable (NO Q, NO SI) ---
+\newcommand{\that}{\hat t}                % \that \equiv \lamC^{2}(-t), Mandelstam t in QMU
+
+% --- Derived radial moments (dimensionless) ---
+\newcommand{\rhotwo}{{\rho_{2}}}          % <r^2>/\lamC^2
+\newcommand{\rhofour}{{\rho_{4}}}         % <r^4>/\lamC^4
+\newcommand{\rhotwoN}{{\rho_{2,n}}}       % neutron-sector moment
+\newcommand{\rhofourN}{{\rho_{4,n}}}      % neutron-sector moment
+% --- Geometric vs operator-projected moments (explicit) ---
+\newcommand{\rhoTwoGeom}[1]{{\rho^{\rm geom}_{2,#1}}}
+\newcommand{\rhoFourGeom}[1]{{\rho^{\rm geom}_{4,#1}}}
+\newcommand{\rhoTwoOp}[2]{{\rho^{(#1)}_{2,#2}}}   % #1=op in {E,M,Z}, #2 species in {p,n}
+\newcommand{\rhoFourOp}[2]{{\rho^{(#1)}_{4,#2}}}
+
+% --- Helpful display shortcuts ---
+\newcommand{\qmu}[1]{\mathrm{#1}}     % Typeset QMU tokens
+\newcommand{\eqtext}[1]{\quad\text{#1}\quad}
+
+% ===================================================================
+% TITLE
+% ===================================================================
+\title{\vspace{-8mm}\bfseries Nucleon Surface--Area Invariant in QMU:\\
+A Toroidal Ledger, Experiments, and Predictions for Particle Laboratories}
+\author{David W. Thomson III
+  \thanks{Email: \texttt{david@quantumaetherdynamics.org}; Corresponding author} \and James D. Bourassa}
+\affil{Quantum AetherDynamics Institute}
+\date{September 18, 2025}
+
+% ===================================================================
+% DOCUMENT
+% ===================================================================
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present a two-parameter, thin-torus effective description of free nucleons in the Quantum Measurement Units (QMU) ledger: a conserved surface–area invariant \(\sigma\) (leng\(^2\)) and an aspect ratio \(\Xi\). At low momentum transfer, electric, magnetic, and weak observables share the same geometry via operator-weighted moments $G_X(\hat t)=1-\hat t\,\rho^{(\mathrm{op})}_{2}/6+\hat t^2\,\rho^{(\mathrm{op})}_{4}/120+\cdots$, where $\rho^{(\mathrm{op})}_{k}=w^{(\mathrm{op})}_{k}(\zeta)\,\rho^{\rm geom}_{k}$ and $\rho^{\rm geom}_{2}=\sigma(\Xi+2/\Xi)$, $\rho^{\rm geom}_{4}=\sigma^{2}(\Xi^{2}+6+3/\Xi^{2})$. A single screened \(A_u\) Green kernel (fixed once on the proton) makes the framework predictive across channels and media. We highlight a falsifiable \emph{neutron sign test}: \(\mu_n<0\) arises either from a helicity (topology) flip or from a shape node in the Canon \(\xi(\Xi)\) bracket; parity-violating small-\(\hat t\) data discriminate these cases. The program provides a QMU-only bridge to lattice/EFT slopes and spectroscopy, with closed-form radii retrieval, robust inversion from paired moments, and constant-area in-medium predictions. We include a complete, reproducible demonstration on a template proton-electric dataset that returns $(\sigma,\Xi)$ and previews cross-channel predictions under illustrative operator weights.
+\end{abstract}
+
+% ===================================================================
+\section{Motivation, Axioms, and Relation to Established Frameworks}
+% ===================================================================
+
+\paragraph{Motivation.}
+We seek a \emph{minimal} geometric reduction of nucleon observables into two dimensionless parameters \((\sigma,\Xi)\) defined strictly in QMU, with hard falsifiers and lab-ready templates. The program is constructive: specify a small set of Canon axioms, derive operator-weighted moments at small~\(\hat t\), and pre-register predictions that survive cross-channel scrutiny. \noindent\emph{Positioning.} We therefore invite the following reading: the Canon/QMU construction is a compact, falsifiable \emph{parameterization tool} for the low-\(\hat t\) regime where ab-initio QCD is expensive and EFT truncations compete. Its merit stands or falls on cross-channel consistency with a single \((\sigma,\Xi)\) and a single kernel.
+
+\paragraph{Canon axioms (APM/QMU).}
+\begin{enumerate}
+\item[\textbf{A1}] \textbf{Aether Unit (\(A_u\)):} an \emph{operational, pre-geometric ledger} that fixes the base quantum length \(\lamC\), quantum frequency \(\Fq\), and distributed charge capacities \(\eemaxsq,\ {e_{X\max}}^{2}\) that couple to surface currents.
+\item[\textbf{A2}] \textbf{Leng\(^2\) invariant:} stable species realize thin toroidal surfaces with conserved \(\sigma=\Rmaj\rmin\) in free space; binding deforms shape \(\Xi=\Rmaj/\rmin\) at fixed \(\sigma\).
+\item[\textbf{A3}] \textbf{mchg scaling:} \({e_{X\max}}^{2}/\eemaxsq = m_{X}/\me\), implying \(\chi_{X}=\ee/(8\pi {e_{X\max}}^{2})=\alpha\,\me/m_{X}\).
+\item[\textbf{A4}] \textbf{Operator weighting (explicit):} probes (electric, magnetic, weak) apply \emph{channel weights} to the same geometry. Let
+\[
+\rho^{\rm geom}_{2,X}=\sigma_X\!\left(\Xi_X+\frac{2}{\Xi_X}\right),\qquad
+\rho^{\rm geom}_{4,X}={\sigma_X}^{2}\!\left({\Xi_X}^{2}+6+\frac{3}{{\Xi_X}^{2}}\right).
+\]
+For operator channel $\mathrm{op}\in\{E,M,Z\}$,
+\begin{equation}
+\rho^{(\mathrm{op})}_{2,X}=w^{(\mathrm{op})}_{2}(\zeta)\,\rho^{\rm geom}_{2,X},\qquad
+\rho^{(\mathrm{op})}_{4,X}=w^{(\mathrm{op})}_{4}(\zeta)\,\rho^{\rm geom}_{4,X},
+\label{eq:op-weights}
+\end{equation}
+with dimensionless weights $w^{(\mathrm{op})}_{k}$ fixed once the $A_u$ kernel (screening $\zeta$) is fixed. We adopt the \emph{normalization convention} $w^{(E)}_{2}=w^{(E)}_{4}=1$ on the proton electric channel; $w^{(M)}_{k},w^{(Z)}_{k}$ are then determined (no new freedom). \emph{Throughout, “moments” entering data fits are the operator-projected ones }$\rho^{(\mathrm{op})}_{k}$\emph{; geometric radii belong to }$\rho^{\rm geom}_{k}$\emph{ and are obtained by }$\rho^{\rm geom}_{k}=\rho^{(\mathrm{op})}_{k}/w^{(\mathrm{op})}_{k}(\zeta)$\emph{ once the kernel is fixed.}\footnote{\textbf{Origin of operator weights.}
+In Canon, small-$\hat t$ slopes/curvatures are quadratic functionals of the \emph{same} $A_u$ Green kernel contracted with channel-specific source tensors (electric charge density, magnetic surface current, or weak neutral current). In the thin-surface limit this yields dimensionless prefactors $\mathcal{C}^{(\mathrm{op})}_{k}(\zeta)$ ($k=2,4$) multiplying the geometric moments, so that $w^{(\mathrm{op})}_{k}(\zeta)=\mathcal{C}^{(\mathrm{op})}_{k}(\zeta)/\mathcal{C}^{(E)}_{k}(\zeta)$ under the proton-electric normalization $w^{(E)}_{k}=1$. Thus $w^{(\mathrm{op})}_{k}$ depend only on the \emph{chosen} $A_u$ screening $\zeta$ and on the operator’s tensor structure, not on SI couplings; no extra fit parameters are introduced once the kernel is fixed. Intuitively, $E$ vs.\ $M$ vs.\ $Z$ channels correspond to different linear combinations of the same toroidal/poloidal geometry kernels, reweighting the shared surface while leaving $(\sigma,\Xi)$ unchanged.}
+\end{enumerate}
+
+\paragraph{Relation to QFT/GR and to QCD/EFT (bridge first).}
+We treat the toroidal ledger as a \emph{low-momentum effective theory} for nucleon observables. The construction is agnostic to point-like quark–gluon microphysics: it asserts that the \emph{emergent, long-range} structure of the bound state dominates small-\(\hat t\) data and possesses the symmetries of a thin surface with conserved area. In this reading, the \(A_u\) Green kernel is a long-distance propagator that is fixed \emph{once} on the proton and then held for all other channels and media. Sections~\ref{sec:aukernel}–\ref{sec:qcd-bridge} give a concrete, testable map between QMU moments and lattice/EFT slopes and curvatures at small~\(\hat t\).
+
+\begin{table}[h]
+\centering
+\caption{Parameter roadmap (QMU/Canon). All inputs/outputs are dimensionless in QMU.}
+\label{tab:param-roadmap}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Description & Determined by \\
+\midrule
+$\zeta$ & $A_u$ Green-kernel screening & Proton operator ratio ${\mathcal{R}_{2}}^{(p)}\!=\!\rho^{(E)}_{2,p}/\rho^{(M)}_{2,p}$ \\
+$k\,\tilde I_{0}$ & Circulation quantum $\times$ current unit & Proton magnetic moment $\mu_p$ with $(\sigma_p,\Xi_p)$ \\
+$\sigma_X,\ \Xi_X$ & Geometric invariants (area, shape) & Small-$\hat t$ slopes/curvatures (Prongs A, A$'$) \\
+$\kappa_X$ & Packing/organization efficiency & $\sigma_X=(8\pi\chi_X)^2\,\kappa_X$ (Sec.~\ref{sec:aukernel}) \\
+$w^{(\mathrm{op})}_{k}(\zeta)$ & Operator weights ($k=2,4$) & Fixed once by $\zeta$ (App.~\ref{app:kernel}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===================================================================
+\section{Foundations: Aether Units and QMU Ledger}
+% ===================================================================
+\paragraph{Definition and role of the Aether Unit.}
+The Aether Unit is a \emph{dimensionless} Canon/QMU combination that normalizes the vector-potential ledger and fixes the relative scale of length, frequency, and magnetic-charge capacity:
+\begin{equation}
+\AU \;\equiv\; \frac{m_e\,\lamC^{3}\,\Fq^{2}}{\eemaxsq}.
+\label{eq:Au-def}
+\end{equation}
+It appears implicitly in the kernel normalization and in the circulation quantization (App.~\ref{app:xi}); once the kernel (screening $\zeta$) is fixed on the proton, $A_u$ needs no separate calibration.
+
+\paragraph{Aether unit geometry and distributed charge.}
+In QMU, electrostatic charge appears as \(\ee\) and the magnetic-charge capacities as \(\eemaxsq\) (electron), \(\epmaxsq\) (proton), and \(\enmaxsq\) (neutron) defined by Canon, with \(\chrgp\equiv\epmaxsq\). The Aether unit fixes a pre-geometric ledger with the base quantum length \(\lamC\) and quantum frequency \(\Fq\), along with electron mass \(\me\). The dimensionless charge-capacity ratio and nucleon fine-structures are
+\begin{equation}
+\etac \;\equiv\; \frac{\ee}{\eemaxsq} = 8\pi\,\alphaQ,
+\qquad
+\pfs \equiv \frac{\ee}{8\pi\,\epmaxsq},\quad
+\nfs \equiv \frac{\ee}{8\pi\,\enmaxsq}.
+\label{eq:etac-pn}
+\end{equation}
+APM's mass--magnetic-charge scaling gives
+\begin{equation}
+\frac{\epmaxsq}{\eemaxsq}=\frac{\mpart}{\me},\qquad
+\frac{\enmaxsq}{\eemaxsq}=\frac{\npart}{\me},
+\qquad\Rightarrow\qquad
+\pfs=\alphaQ\frac{\me}{\mpart},\quad
+\nfs=\alphaQ\frac{\me}{\npart}.
+\end{equation}
+
+\paragraph{No SI and no \(Q\).}
+All observables are cast in QMU-only quantities. We avoid the Standard-Model \(Q^2\) notation and define the \emph{dimensionless} momentum variable
+\begin{equation}
+\that \;\equiv\; \lamC^{2}(-t),
+\label{eq:that}
+\end{equation}
+where \(t\) is the Mandelstam variable. Experimental inputs are thus \((\that,\,G(\that))\) without SI intermediaries.
+
+% ===================================================================
+\section{Toroidal Geometry and Area Invariants (Proton and Neutron)}
+% ===================================================================
+
+For each nucleon \(X\in\{p,n\}\) we use the dimensionless radii
+\begin{equation}
+\Rmaj_{X} \equiv \frac{R_{X}}{\lamC},\qquad
+\rmin_{X} \equiv \frac{r_{X}}{\lamC},\qquad
+\Xi_{X} \equiv \frac{\Rmaj_{X}}{\rmin_{X}},
+\end{equation}
+and define the surface--area invariant (leng\(^2\))
+\begin{equation}
+S_{X} = 4\pi^{2}R_{X}r_{X} = 4\pi^{2}\lamC^{2}\,\sigma_{X},
+\qquad
+\sigma_{X} \equiv \Rmaj_{X}\,\rmin_{X}.
+\end{equation}
+Species closure via fine-structure reads
+\begin{equation}
+\boxed{\ \sigmap=\kappa_{p}(8\pi\pfs)^{2},\qquad \sigman=\kappa_{n}(8\pi\nfs)^{2}\ }.
+\label{eq:sigmas}
+\end{equation}
+A \emph{universal} \(\kappa_{p}\approx\kappa_{n}\) implies \(\sigman/\sigmap\simeq(\mpart/\npart)^{2}\approx 1\).
+
+\paragraph{Energetic definition and bounds for \(\kappa\).}
+At fixed \(\chi_X\) and helicity \(k\), define \(\kappa_X\) as the dimensionless proportionality between the $A_u$-minimizing surface area \(\sigma_X\) and \((8\pi\chi_X)^2\):
+\[
+\kappa_X\ \equiv\ \frac{{\sigma_X}^{\rm (gs)}}{(8\pi\chi_X)^2},\qquad
+{\sigma_X}^{\rm (gs)}=\arg \min_{\sigma,\ \Xi\ge 1}\ \mathcal{U}_{\rm A_u}[\sigma,\Xi;\zeta,k],
+\]
+with \(\mathcal{U}_{\rm A_u}\) the Canon self-energy functional (Appendix~\ref{app:xi}, Eq.~\eqref{eq:Uquad}). This variational definition supplies:
+\begin{itemize}
+\item a \textbf{lower bound} \(\kappa_X\ge \kappa_{\min}(\zeta,k)\) from the discriminant \(\rho_{2}^{2}\ge 8\sigma^{2}\) and the \(\Xi=\sqrt{2}\) minimum;
+\item an \textbf{isospin prior} \(\kappa_n/\kappa_p=1+\delta_{\rm iso}\) with \(|\delta_{\rm iso}|\ll 1\) in the isospin-symmetric limit of the same $A_u$ kernel and helicity sector;
+\item a \textbf{measurable ratio}
+\(\displaystyle \kappa_n/\kappa_p = (\sigma_n/\sigma_p)\,(\pfs/\nfs)^{2}\) (QMU-only).
+\end{itemize}
+Hence \(\kappa\) is not a free “efficiency,” but the outcome of an $A_u$ energy minimum subject to mchg and helicity constraints; differences between proton and neutron appear as controlled departures from isospin symmetry.
+
+% ===================================================================
+\section{Low-\texorpdfstring{\(\that\)}{t-hat} Form-Factor Templates (Operator-Weighted)}
+% ===================================================================
+
+For a thin, uniformly charged surface, the geometric moments are
+\begin{align}
+\rhotwo_{X} &= {\Rmaj_{X}}^{2}+2{\rmin_{X}}^{2}
+= \sigma_{X}\!\left(\Xi_{X}+\frac{2}{\Xi_{X}}\right),
+\label{eq:rho2X}
+\\
+\rhofour_{X} &= {\Rmaj_{X}}^{4}+6{\Rmaj_{X}}^{2}{\rmin_{X}}^{2}+3{\rmin_{X}}^{4}
+= {\sigma_{X}}^{2}\!\left({\Xi_{X}}^{2}+6+\frac{3}{{\Xi_{X}}^{2}}\right).
+\label{eq:rho4X}
+\end{align}
+These moments control the small-\(\that\) expansion of the appropriate Sachs form factor:
+\begin{equation}
+G_{X}(\that)=1-\frac{\that}{6}\,\rhotwo_{X}+\frac{\that^{2}}{120}\,\rhofour_{X}+\mathcal{O}(\that^{3}),
+\label{eq:GEGMs}
+\end{equation}
+with \(G_{p}\to {G_{E}}^{p}\) (electric) and for the neutron either \(G_{n}\to {G_{M}}^{n}\) (magnetic) or a weak analog \({G_{E}}^{Z}\) at small \(\that\) (parity-violating channel). \noindent\emph{Operator domain:} changing the probe (electric \({G_E}^p\), magnetic \({G_M}^n\), weak \({G_E}^{Z}\)) changes only the \emph{weights} applied to the same geometric moments \(\{\rhotwo_X,\rhofour_X\}\), not the underlying toroidal surface \((\sigma_X,\Xi_X)\).
+
+\paragraph{Operator weights made concrete.}
+The small-$\hat t$ expansion in \eqref{eq:GEGMs} uses the \emph{operator-projected} moments $\rho^{(\mathrm{op})}_{2,4}$, not the raw geometric ones. With \eqref{eq:op-weights},
+\[
+G_X^{(\mathrm{op})}(\hat t)=1-\frac{\hat t}{6}\,w^{(\mathrm{op})}_{2}\,\rho^{\rm geom}_{2,X}
++\frac{\hat t^{2}}{120}\,w^{(\mathrm{op})}_{4}\,\rho^{\rm geom}_{4,X}+\mathcal{O}(\hat t^{3}).
+\]
+Given the kernel choice (screening $\zeta$) and our proton-electric normalization $w^{(E)}_{2,4}\!=\!1$, the weights $w^{(M)}_{k}(\zeta)$ and $w^{(Z)}_{k}(\zeta)$ are fixed numbers (tabulated once; see App.~\ref{app:kernel}). This preserves the “same geometry, different weights” principle and avoids the unintended claim that all channels measure identical moments.
+
+\paragraph{Reality \& falsifiability bound.}
+Solving for \({\Rmaj_{X}}^{2}\) yields the discriminant condition
+\begin{equation}
+\boxed{\ {\big(\rho^{\rm geom}_{2,X}\big)}^{2}\ge 8\,{\sigma_{X}}^{2}\ }
+\quad\Longleftrightarrow\quad
+\left(\Xi_{X}+\frac{2}{\Xi_{X}}\right)^{2}\ge 8
+\quad(\text{equality at }\Xi_{X}=\sqrt{2}).
+\label{eq:reality}
+\end{equation}
+
+\paragraph{Radii extraction from \(\{\rho^{\rm geom}_{2,X},\sigma_{X}\}\).}
+To convert experimental/operator slopes to geometry, first divide out the weight:
+\(\rho^{\rm geom}_{2,X}=\rho^{(\mathrm{op})}_{2,X}/w^{(\mathrm{op})}_{2}(\zeta)\).
+Then
+\begin{equation}
+{\Rmaj_{X}}^{2}=\frac{\rho^{\rm geom}_{2,X}\pm\sqrt{{\big(\rho^{\rm geom}_{2,X}\big)}^{2}-8{\sigma_{X}}^{2}}}{2},
+\qquad
+{\rmin_{X}}^{2}=\frac{{\sigma_{X}}^{2}}{{\Rmaj_{X}}^{2}}.
+\label{eq:RrX}
+\end{equation}
+selecting the branch with \(\Rmaj_{X}\ge \rmin_{X}\) (i.e., \(\Xi_{X}\ge 1\)). The equal-area spherical radius is
+\begin{equation}
+\boxed{\ \frac{a_{X}}{\lamC}=\sqrt{\pi\,\sigma_{X}}=\sqrt{\pi\,\kappa_{X}}\,(8\pi\,\chi_{X})\ },
+\qquad
+\chi_{X}\in\{\pfs,\nfs\}.
+\label{eq:aeqX}
+\end{equation}
+
+\paragraph{Robust moment inversion.}
+Define \(r_{X}\equiv\rhofour_{X}/{\rhotwo_{X}}^{2}=[{\Xi_{X}}^{2}+6+3/{\Xi_{X}}^{2}]/(\Xi_{X}+2/\Xi_{X})^{2}\).
+Protocol: (i) solve \(r_{X}=r_{X}(\Xi_{X})\) for \(\Xi_{X}\ge 1\) numerically (minimum at \(\Xi_{X}=\sqrt{2}\)); (ii) set \(\sigma_{X}=\rhotwo_{X}/(\Xi_{X}+2/\Xi_{X})\); (iii) recover \(\Rmaj_{X},\rmin_{X}\) via \eqref{eq:RrX}. This enforces \eqref{eq:reality} by construction.
+
+% -------------------------------------------------------------------
+\subsection{\texorpdfstring{$A_u$}{Au} Green kernel specification}
+\label{sec:aukernel}
+To close the Canon system, we fix the $A_u$ vector-potential Green kernel \(\mathcal{G}\) as the inverse of the $A_u$ Laplace–screen operator,
+\[
+(\nabla^{2}-\zeta^{2})\,\mathcal{G}(\bm{u})=-\delta^{(3)}(\bm{u}),\qquad \bm{u}\equiv \bm{r}/\lamC,
+\]
+with the \emph{dimensionless} screening \(\zeta\ge 0\). Thus \(\mathcal{G}(u)=\exp(-\zeta u)/(4\pi u)\), recovering the unscreened Coulomb-like kernel at \(\zeta\to 0\). We \emph{determine \(\zeta\) once} by a proton-only calibration under the pre-registered constraints (Prong~A: small-\(\hat t\) stability, TPE robustness), and \emph{hold it fixed} for neutron and in-medium analyses. The geometry kernels \(\ell_{\phi\phi},\ell_{\theta\theta},\ell_{\phi\theta}\) are then \emph{unique} functions of \(\Xi\) and \(\zeta\) (Appendix~\ref{app:kernel}), removing any ad-hoc freedom. \noindent\emph{Physical motivation.} A Yukawa-like screening \(\zeta>0\) models a finite correlation length of the organizing currents on the thin surface (effective range of the binding environment). Fixing \(\zeta\) once on the proton suppresses spurious long-range sensitivity and makes cross-channel predictions rigid while retaining the correct Coulomb-like limit as \(\zeta\!\to\!0\).
+
+
+% ===================================================================
+\section{Spectroscopy in QMU and Cross-Checks}
+% ===================================================================
+
+Hydrogenic \(nS\) finite-size frequency shift in QMU units (electric operator):
+\begin{equation}
+\frac{\Delta f_{\mathrm{fs}}(nS)}{\Fq}
+= \frac{2}{3}\,\alphaQ^{4}\,\frac{\hat\mu^{3}}{n^{3}}\ {\rhotwo_{p}}
+= \frac{2}{3}\,\alphaQ^{4}\,\frac{\hat\mu^{3}}{n^{3}}\ \sigmap\!\left(\Xi_{p}+\frac{2}{\Xi_{p}}\right),
+\label{eq:fs-shift}
+\end{equation}
+with \(\hat\mu=m_{r}/\me\). For neutron-sensitive weak transitions in nuclei, replace \(\rhotwo_{p}\) by the appropriate weak-weighted \({\rhotwo_{n}}^{(Z)}\) built from \(\{\sigman,\Xi_{n}\}\) and the same geometry.
+
+% ===================================================================
+\section{Benchmark Bridge to QCD/EFT at Small \texorpdfstring{\(\hat t\)}{t-hat}}
+\label{sec:qcd-bridge}
+% ===================================================================
+
+\paragraph{Scope.}
+We compare \emph{operator-specific slopes/curvatures} at small~\(\hat t\), where EFT and lattice computations report moments, without importing SI into Canon.
+
+\paragraph{Observable map (QMU \(\leftrightarrow\) mainstream notations).}
+Let \(\langle r^{2}{\rangle_{E,M}}^{X}\) denote the traditional mean-square radii. Our Canon moments satisfy
+\[
+\frac{d{G_{E}}^{p}}{d\hat t}\Big|_{0}=-\frac{\rhotwo_{p}}{6},\quad
+\frac{d{G_{M}}^{n}}{d\hat t}\Big|_{0}=-\frac{{\rhotwo_{n}}^{(M)}}{6},\quad
+\frac{d{G_{E}}^{Z}}{d\hat t}\Big|_{0}=-\frac{{\rhotwo_{n}}^{(Z)}}{6},
+\]
+so any lattice/EFT report of small-\(t\) slopes translates into \(\rhotwo\) directly (and similarly for \(\rhofour\) with the \(1/120\) coefficient). The \emph{geometry} \((\sigma,\Xi)\) then follows from Sec.~4.
+
+\paragraph{Bridge hypothesis (falsifiable).}
+We hypothesize that long-distance nucleon structure is captured by a thin-surface $A_u$ geometry, such that lattice/EFT slopes obey the Canon bound \(\rhotwo^{2}\ge 8\sigma^{2}\) and are jointly fit by \((\sigma,\Xi)\) \emph{with a single $A_u$ kernel \(\zeta\)} fixed on the proton. Failure of any one of these statements falsifies the $A_u$ thin-surface model.
+
+\paragraph{Benchmark protocol.}
+Given external (lattice/EFT) slopes/curvatures in any operator channel, compute \(\rhotwo,\rhofour\), invert to \((\sigma,\Xi)\) via the robust ratio method, and test: (i) the discriminant bound; (ii) cross-channel consistency for the same \((\sigma,\Xi)\); (iii) neutron sign via Appendix~B. No SI appears in these tests.
+
+\subsection*{Worked bridge example (proton, operator-ratio test)}
+Given small-$\hat t$ slopes from lattice/EFT,
+\[
+\frac{d{G_E}^p}{d\hat t}\Big|_{0}=-\frac{{\rho_{2,p}}^{(E)}}{6},\qquad
+\frac{d{G_M}^p}{d\hat t}\Big|_{0}=-\frac{{\rho_{2,p}}^{(M)}}{6},
+\]
+form the ratio
+\[
+\mathcal{R}_{2}\;\equiv\;\frac{{\rho_{2,p}}^{(E)}}{{\rho_{2,p}}^{(M)}}\;=\;\frac{w^{(E)}_{2}}{w^{(M)}_{2}}
+=\frac{1}{w^{(M)}_{2}(\zeta)}\quad\text{(by convention }w^{(E)}_{2}=1\text{)}.
+\]
+\textbf{Test 1 (weights):} Using $\mathcal{R}_{2}=\rho^{(E)}_{2,p}/\rho^{(M)}_{2,p}$, invert the tabulated $w^{(M)}_{2}(\zeta)$ to obtain $\zeta$; this fixes $w^{(M)}_{k},w^{(Z)}_{k}$.\\
+\textbf{Test 2 (geometry):} Compute $\rho^{\rm geom}_{2,p}=\rho^{(E)}_{2,p}/w^{(E)}_{2}=\rho^{(E)}_{2,p}$ and (if available) $\rho^{\rm geom}_{4,p}=\rho^{(\bullet)}_{4,p}/w^{(\bullet)}_{4}(\zeta)$. Invert to $(\sigma_p,\Xi_p)$ as in Sec.~4 and verify the other channel with the fixed $w^{(\bullet)}_{k}(\zeta)$.
+
+% ===================================================================
+\section{Analysis Pipeline and Methods} 
+% ===================================================================
+
+\paragraph{Dataset and ledger.}
+We use a minimal small-\(\hat t\) proton-electric template in QMU ledger,
+a CSV with columns \(\{\hat t,\,{G_E}^p,\,\delta {G_E}^p\}\), and no SI intermediaries.
+Rows with NaN/inf or nonpositive uncertainties are dropped (one row in our template).
+
+\paragraph{Low-\texorpdfstring{\(\hat t\)}{t-hat} fit (electric channel).}
+At small \(\hat t\), we fit
+\[
+{G_{E}}^p(\hat t) \;=\; 1 \;-\; \frac{\hat t}{6}\,\rho^{(E)}_{2,p}
+\;+\; \frac{\hat t^{2}}{120}\,\rho^{(E)}_{4,p},
+\]
+with the intercept fixed to \(1\) by charge normalization. The fit returns the
+\emph{operator-projected} electric moments \(\rho^{(E)}_{2,p},\rho^{(E)}_{4,p}\)
+and \(\chi^2\) (ndof \(=\) number of data points \(-2\)).
+By convention in Canon, the proton electric weights are unity,
+\(w^{(E)}_{2}=w^{(E)}_{4}=1\), so the fitted moments equal the \emph{geometric}
+moments used to infer shape and area.
+
+\paragraph{Geometry inversion and bound handling.}
+Define \(r\equiv \rho_{4}/\rho_{2}^{2}\). In the thin-surface torus,
+\(r=r(\Xi)=[\Xi^{2}+6+3/\Xi^{2}]/(\Xi+2/\Xi)^{2}\) with minimum at
+\(\Xi=\sqrt{2}\), where \(r_{\min}=1/2\) and the discriminant in
+\(\Rmaj^{2}=[\rho_{2}\pm\sqrt{{\rho_{2}}^{2}-8\sigma^{2}}]/2\) saturates.
+When curvature is too small to invert (practically \(r<0.5\) within errors),
+we adopt the \emph{minimum-curvature bound} \(\Xi=\sqrt{2}\), which enforces
+the Canon reality condition \({\rho_{2}}^{2}\ge 8\sigma^{2}\) exactly.
+With \(\Xi\) known, \(\sigma=\rho_{2}/(\Xi+2/\Xi)\), and then
+\(\Rmaj^{2}=\frac{{\rho_{2}}+\sqrt{{\rho_{2}}^{2}-8\sigma^{2}}}{2}\),
+\(\rmin^{2}=\sigma^{2}/\Rmaj^{2}\). The equal-area sphere is
+\(a/\lambda_{C}=\sqrt{\pi\,\sigma}\).
+
+\paragraph{Magnetic-channel preview (illustrative weights).}
+Holding $(\sigma_{p},\Xi_{p})$ fixed from the electric channel and applying the illustrative operator weights
+$w_{2}^{(M)}=0.90$ and $w_{4}^{(M)}=0.90$ yields the magnetic \emph{predictions}
+\[
+\rho^{(M)}_{2,\text{pred}}=w_{2}^{(M)}\,\rho^{\rm geom}_{2,p}=5.40,\qquad
+\rho^{(M)}_{4,\text{pred}}=w_{4}^{(M)}\,\rho^{\rm geom}_{4,p}=38.475.
+\]
+These numbers are not a calibration; they serve to illustrate the “same geometry, different operator weights’’ principle. In the calibration study, $w^{(M)}_{k}(\zeta)$ will be fixed by the empirical operator ratio $\mathcal{R}_{2}$ (Sec.~6) and then applied with no additional freedom.
+
+\paragraph{Reproducibility (artifacts).}
+The pipeline writes three CSVs:
+\texttt{fit\_electric.csv} (fit moments),
+\texttt{geometry\_from\_electric.csv} (derived \(\sigma,\Xi,{R_{\rm maj}}^{2},{r_{\min}}^{2},a/\lambda_C\)),
+and \texttt{predicted\_magnetic.csv} (preregistered magnetic moments for chosen \(w^{(M)}\)).
+
+% ===================================================================
+\section{Demonstration on a Proton Template (Results)} 
+% ===================================================================
+\begin{tcolorbox}[colback=blue!2!white,colframe=blue!25!black,title=Data provenance and intent]
+\textbf{Template dataset.} To \emph{demonstrate} the end-to-end Canon/QMU pipeline, we use a small-$\hat t$ \(\{ \hat t,\,G_E^p,\,\delta \}\) template generated directly from Eq.~\eqref{eq:GEGMs} with proton-electric normalization \(w^{(E)}_{2,4}=1\). 
+The input moments used to generate the curve were \(\rho^{(E)}_{2}=6.00\) and \(\rho^{(E)}_{4}\approx 2.32\times 10^{-12}\) (effectively zero curvature within the chosen window), with negligible noise. 
+This choice explains the extremely small \(\chi^2\). 
+\emph{No experimental data are used in this section;} the objective is to show the analysis workflow and ledger closures on a controlled input before moving to calibrated data in Sec.~\ref{sec:aukernel} and the program of Sec.~9.
+\end{tcolorbox}
+
+\paragraph{Scope.}
+In this section we \emph{demonstrate} the complete Canon/QMU analysis pipeline on a proton-electric \emph{template} dataset. 
+We fit the small-$\hat t$ slope/curvature in the electric channel, invert to geometry \((\sigma,\Xi)\) using the preregistered rules, and then \emph{illustrate} a cross-channel check by predicting magnetic-channel slopes with an assumed operator weight \(w^{(M)}_{2}=w^{(M)}_{4}=0.90\) (not yet calibrated from an operator ratio). 
+Accordingly, results here are \emph{illustrative}, not definitive measurements of proton geometry.
+
+\subsection{Electric-channel fit (proton)}
+The small-\(\hat t\) fit (after dropping one invalid row) yields:
+\[
+\rho^{(E)}_{2,p} = 6.000000000000008, \qquad
+\rho^{(E)}_{4,p} = 2.3171653887625883\times 10^{-12},
+\]
+with \(\chi^{2}/\mathrm{ndof}=1.3012064186766262\times 10^{-28}/2
+=6.506032093383131\times 10^{-29}\).
+The curvature ratio is
+\[
+r \;\equiv\; \frac{\rho^{(E)}_{4,p}}{\big(\rho^{(E)}_{2,p}\big)^{2}}
+\;=\; 6.436570524340506\times 10^{-14},
+\]
+far below the thin-surface minimum \(r_{\min}=1/2\), indicating curvature is
+effectively unresolved within the template window. Following our preregistered
+procedure, we therefore adopt the \emph{minimum-curvature bound}
+\[
+\boxed{\ \Xi_{p}=\sqrt{2}\ },
+\]
+which saturates the Canon discriminant \(\big(\rho_{2}^{\rm geom}\big)^{2}=8\sigma^{2}\).
+
+\paragraph{Unresolved curvature and the minimum-curvature bound.}
+The curvature ratio is
+$r=\rho^{(E)}_{4}/(\rho^{(E)}_{2})^{2}=6.44\times 10^{-14}$, statistically indistinguishable from zero within the chosen $\hat t$ window. As preregistered, this triggers the minimum-curvature geometry at fixed area, $\Xi=\sqrt{2}$, which saturates the discriminant bound $\rho_{2}^{2}\ge 8\sigma^{2}$. We therefore set
+\[
+\Xi_{p}=\sqrt{2},\qquad
+\sigma_{p}=\frac{\rho^{\rm geom}_{2,p}}{\Xi_{p}+2/\Xi_{p}}=\frac{6.00}{\sqrt{2}+2/\sqrt{2}}=2.1213,
+\]
+leading to ${\Rmaj_{p}}^{2}=3.0000$ and ${\rmin_{p}}^{2}=1.5000$ by Eq.~(22), and the equal-area spherical radius
+$a_{p}/\lambda_{C}=\sqrt{\pi\,\sigma_{p}}=2.5815$ by Eq.~(23).
+
+\begin{table}[h]
+\centering
+\caption{Demonstration results (template proton-electric dataset). All quantities are dimensionless in QMU.}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\rho^{(E)}_{2}$ & $\rho^{(E)}_{4}$ & $r=\rho^{(E)}_{4}/(\rho^{(E)}_{2})^{2}$ & $\sigma_{p}$ & $\Xi_{p}$ \\
+\midrule
+$6.00$ & $2.32\times 10^{-12}$ & $6.44\times 10^{-14}$ & $2.1213$ & $\sqrt{2}$ \\
+\midrule
+${\Rmaj_{p}}^{2}$ & ${\rmin_{p}}^{2}$ & $a_{p}/\lambda_{C}$ & $\rho^{(M)}_{2,\text{pred}}$ & $\rho^{(M)}_{4,\text{pred}}$ \\
+\midrule
+$3.0000$ & $1.5000$ & $2.5815$ & $5.40\ (w_{2}^{(M)}{=}0.90)$ & $38.475\ (w_{4}^{(M)}{=}0.90)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proton geometry and equal-area radius}
+With \(\Xi_{p}=\sqrt{2}\) and \(\rho^{(E)}_{2,p}=\rho^{\rm geom}_{2,p}=6\),
+\[
+\sigma_{p}
+=\frac{\rho_{2}}{\Xi+2/\Xi}
+=\frac{6}{\sqrt{2}+2/\sqrt{2}}
+=\frac{6}{2\sqrt{2}}
+=\frac{3}{\sqrt{2}}
+\approx 2.1213203435596455.
+\]
+The radii (in \(\lambda_{C}\) units) and equal-area sphere are
+\[
+{\Rmaj_{p}}^{2}=3.000000000000004,\qquad
+{\rmin_{p}}^{2}=1.5000000000000022,\qquad
+\frac{a_{p}}{\lambda_{C}}=\sqrt{\pi\,\sigma_{p}}=2.581535281036763.
+\]
+These values are written to \texttt{geometry\_from\_electric.csv}.
+
+\subsection{Preregistered magnetic small-\texorpdfstring{\(\hat t\)}{t-hat} moments}
+Adopting illustrative magnetic weights (single-kernel assumption)
+\[
+w^{(M)}_{2}=0.90,\qquad w^{(M)}_{4}=0.90,
+\]
+the predicted magnetic moments are
+\[
+\big(\rho_{2,p}\big)_{\rm pred}^{(M)} = 5.4000000000000075,\qquad
+\big(\rho_{4,p}\big)_{\rm pred}^{(M)} = 38.47500000000011,
+\]
+reported in \texttt{predicted\_magnetic.csv} along with \((\sigma_{p},\Xi_{p})\).
+These constitute a preregistered cross-channel target: once small-\(\hat t\)
+\({G_M}^p\) slopes/curvatures in QMU are supplied, agreement (within propagated
+uncertainties and systematics) validates both the thin-surface geometry and the
+fixed-kernel weight hypothesis at low \(\hat t\).
+
+\begin{table}[h]
+\centering
+\caption{QMU results from the minimal proton-electric template (this work).}
+\label{tab:proton-qmu-results}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Electric fit (operator-projected) &
+\(\rho^{(E)}_{2,p}=6.000000000000008,\ \rho^{(E)}_{4,p}=2.3171653887625883\times 10^{-12}\), \(\chi^2/\mathrm{ndof}=6.51\times10^{-29}\) \\
+Curvature ratio & \(r=\rho_{4}/{\rho_{2}}^{2}=6.436570524340506\times 10^{-14}\) \\
+Bound handling & \(\Xi_{p}=\sqrt{2}\) (minimum-curvature bound; discriminant saturated) \\
+Area invariant & \(\sigma_{p}=2.1213203435596455\) \\
+Radii & \(\Rmaj_{p}^{2}=3.000000000000004,\ \rmin_{p}^{2}=1.5000000000000022\) \\
+Equal-area sphere & \(a_{p}/\lambda_{C}=2.581535281036763\) \\
+Magnetic weights (assumed) & \(w^{(M)}_{2}=0.90,\ w^{(M)}_{4}=0.90\) \\
+Magnetic prediction & \(\big(\rho_{2,p}\big)_{\rm pred}^{(M)}=5.4000000000000075,\ \big(\rho_{4,p}\big)_{\rm pred}^{(M)}=38.47500000000011\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Notes on interpretation.}
+(1) The bound case \(\Xi=\sqrt{2}\) is the unique minimum-curvature geometry of the thin torus and enforces the Canon reality constraint \({\rho_{2}}^{2}\ge 8\sigma^{2}\) with equality. (2) Because \(w^{(E)}_{k}=1\) by convention on the proton, the electric-channel fit directly fixes the geometric moments. (3) The magnetic predictions depend only on the assumed fixed-kernel weights; if a proton operator-ratio \(\mathcal{R}_{2}=\rho^{(E)}_{2,p}/\rho^{(M)}_{2,p}\) is later adopted from data, one can calibrate \(w^{(M)}_{2}\) once and refreeze it for all subsequent channels and media as prescribed in Sec.~\ref{sec:aukernel}.
+
+% ===== Figure 1: Electric-channel small-\hat t fit =====
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig1_qmu_electric_fit.png}
+  \caption{\textbf{Proton electric channel at small $\hat t$ (QMU).}
+  Curve uses the fitted moments $\rho^{(E)}_{2}=6.00$ and $\rho^{(E)}_{4}=2.32\times10^{-12}$ in
+  ${G_E}^p(\hat t)=1-\hat t\,\rho_2/6+\hat t^2\,\rho_4/120$.
+  The curvature is effectively zero within the window, so the equal–area minimum ($\Xi=\sqrt{2}$) applies.}
+  \label{fig:GEp_small_that}
+\end{figure}
+
+% ===== Figure 2: Operator preview (rho2 electric vs magnetic) =====
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig2_operator_preview_rho2.png}
+  \caption{\textbf{Operator preview for the proton:} comparison of $\rho_{2}$ in the electric channel
+  (fit) versus the magnetic-channel \emph{prediction} using the assumed operator weight
+  $w^{(M)}_{2}=0.90$ and the same geometry $(\sigma,\Xi)$.
+  Bars show $\rho^{(E)}_{2}=6.00$ and $\rho^{(M)}_{2,\text{pred}}=5.40$ (QMU units).}
+  \label{fig:operator_preview}
+\end{figure}
+
+% ===================================================================
+\section{Proposed Experimental Program} 
+% ===================================================================
+
+We propose complementary prongs, each reporting \((\that,\,\text{form factor},\,\delta)\) or frequency ratios in QMU.
+
+\subsection{Prong A (proton, electric): Low-\texorpdfstring{\(\that\)}{t-hat} elastic scattering}
+\begin{enumerate}
+\item \textbf{Inputs:} \(\{(\that_{i},\,{G_{E}}^{p}(\that_{i}),\,\delta)\}\).
+\item \textbf{Fit variables:} \(\sigmap>0,\ \Xi_{p}\ge 1\), and a curvature-only perturbation \(\epsilon\) at \(\mathcal{O}(\that^{2})\).
+\item \textbf{Likelihood/Priors/Window/TPE:} as in the proton-only version; enforce \({\rhotwo_{p}}^{2}\ge 8\sigmap^{2}\).
+\item \textbf{Outputs:} \(\widehat{\sigmap},\widehat{\Xi}_{p},\widehat{\epsilon}\) and \(\Rmaj_{p},\rmin_{p}\).
+\item \textbf{Species constant (locked):}
+\(\displaystyle \boxed{\ \widehat{\kappa}_{p}=\frac{\widehat{\sigmap}}{(8\pi\pfs)^{2}}\ }\) (held fixed thereafter).
+\end{enumerate}
+
+\subsection{Prong A': (neutron, magnetic): Low-\texorpdfstring{\(\that\)}{t-hat} extraction of \texorpdfstring{\(G_{M}^{n}\)}{GM}}
+\begin{enumerate}
+\item \textbf{Inputs:} \(\{(\that_{i},\,{G_{M}}^{n}(\that_{i}),\,\delta)\}\) from polarized \(^3\)He/deuteron analyses in a QMU-consistent ledger.
+\item \textbf{Fit variables:} \(\sigman>0,\ \Xi_{n}\ge 1\), thickness \(\epsilon\) at \(\mathcal{O}(\that^{2})\).
+\item \textbf{Bound:} enforce \({\rhotwoN}^{2}\ge 8\sigman^{2}\) with \(\rhotwoN=\sigman(\Xi_{n}+2/\Xi_{n})\).
+\item \textbf{Outputs:} \(\widehat{\sigman},\widehat{\Xi}_{n}\) and \(\Rmaj_{n},\rmin_{n}\).
+\item \textbf{Species constant (locked):}
+\(\displaystyle \boxed{\ \widehat{\kappa}_{n}=\frac{\widehat{\sigman}}{(8\pi\nfs)^{2}}\ }\) (held fixed thereafter).
+\end{enumerate}
+
+\subsection{Prong B: Transverse-density tomography (surface prior)}
+Impact-parameter densities \(\varrho(b/\lamC)\) from exclusive channels, fitted with thin-surface torus priors \((\sigma_{X},\Xi_{X},\epsilon)\) for \(X\in\{p,n\}\); returns \({\sigma_{X}}^{(B)}\) as cross-checks on A/A'.
+
+\subsection{Prong C: Hydrogenic spectroscopy (proton electric; neutron via weak in nuclei)}
+\noindent\textit{Prior flow:} Posteriors from A/A'/B are published and used as priors here; \(\widehat{\kappa}_{p,n}\) remain locked.
+\begin{itemize}
+\item Proton electronic/muonic lines test \eqref{eq:fs-shift} with \(\{\widehat{\sigmap},\widehat{\Xi}_{p}\}\).
+\item Neutron in-medium weak slopes test \(\{\widehat{\sigman},\widehat{\Xi}_{n}\}\) via parity-violating elastic kinematics at small \(\that\).
+\end{itemize}
+
+% ===================================================================
+\section{In-Medium Deformation at Constant Surface Area}
+% ===================================================================
+
+Assume binding modifies \emph{shape} but conserves \(\sigma_{X}\):
+\begin{equation}
+{\sigma_{X}}^{(A)}=\sigma_{X},\qquad
+\Xi_{X}\rightarrow \Xi_{X,A},\qquad X\in\{p,n\}.
+\end{equation}
+Then
+\begin{equation}
+\big({\rhotwo_{X}}\big)_{A}=\sigma_{X}\!\left(\Xi_{X,A}+\frac{2}{\Xi_{X,A}}\right),
+\qquad
+\boxed{\ \big({\rhotwo_{X}}\big)_{A}\ge 2\sqrt{2}\,\sigma_{X}\ \ (\Xi_{X,A}\ge 1)\ }.
+\label{eq:inmediumX}
+\end{equation}
+\noindent\emph{Domain:} Real roots for \(\Xi_{X,A}\) require \(({\rhotwo_{X}})_{A}^{2}\ge 8{\sigma_{X}}^{2}\) (cf.~\eqref{eq:reality}); otherwise the thin-surface torus is falsified.
+
+\paragraph{Isotope-shift program (proton and neutron).}
+\begin{enumerate}
+\item Fix \(\sigma_{X}=\widehat{\kappa}_{X}(8\pi\chi_{X})^{2}\) from free-particle data (locked).
+\item Determine \(({\rhotwo_{X}})_{A}\) (small-\(\that\) slopes or spectroscopy contributions).
+\item Solve
+\(\displaystyle \Xi_{X,A}=\frac{({\rhotwo_{X}})_{A}}{2\sigma_{X}}\!\left[1+\sqrt{1-\frac{8\sigma_{X}^{2}}{({\rhotwo_{X}})_{A}^{2}}}\right]\ge 1.\)
+\item Track trends vs.\ nuclear density; approach toward \(\Xi_{X,A}\to\sqrt{2}\) drives \(({\rhotwo_{X}})_{A}\to 2\sqrt{2}\,\sigma_{X}\).
+\end{enumerate}
+
+% ===================================================================
+\section{Neutron-Specific Insights and Closures}
+% ===================================================================
+
+\paragraph{Area near-equality.}
+From \eqref{eq:sigmas},
+\(\displaystyle \frac{\sigman}{\sigmap}=\frac{\kappa_{n}}{\kappa_{p}}\Big(\frac{\mpart}{\npart}\Big)^{2}\approx \frac{\kappa_{n}}{\kappa_{p}}\),
+so for \(\kappa_{n}\approx\kappa_{p}\) the neutron and proton have nearly equal leng\(^2\) areas; differences arise chiefly from \(\Xi_{n}\) vs \(\Xi_{p}\).
+
+\paragraph{Magnetic moment as shape/topology selector.}
+A thin-surface torus with surface current suggests a dimensionless closure
+\begin{equation}
+\boxed{\ \frac{\mu_{n}}{\enmaxsq\,\lamC^{2}\,\Fq}=\xi(\Xi_{n})\,\sigman\ },
+\end{equation}
+with \(\xi(\Xi)\) an \(\mathcal{O}(1)\) function set by the current profile (sign/topology included). Calibrate \(\xi\) on the proton magnetic sector, then \(\mu_{n}\) pins \(\Xi_{n}\) and predicts \(\rhofour_{n}\) before curvature fits.
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{
+\textbf{Neutron sign test (boxed).} With \(\mu_X/({e_{X\max}}^2\lamC^2\Fq)=\xi(\Xi_X)\,\sigma_X\) and the Canon result \(\xi(\Xi)\) (App.~B), a \(\mu_n<0\) outcome implies exactly one of:
+(i) a \emph{topology flip} of the circulation integer \(k\to -k\); or
+(ii) a \emph{shape node} where the bracket in \(\xi(\Xi)\) (Eq.~\eqref{eq:xi-canon}) changes sign between \(\Xi_p\) and \(\Xi_n\).
+Parity-violating small-\(\hat t\) slopes (weak channel) fix \(\Xi_n\) independently to discriminate (i) vs (ii).
+}}
+\end{center}
+
+\noindent\emph{Practical discriminator.}
+With $\mu_n$ measured and $\Xi_n$ constrained independently by weak small-$\hat t$ data, the helicity integer $k$ is fixed up to a discrete sign. This yields a definitive test: if the observed $\mu_n<0$ is \emph{not} explained by the shape-dependent bracket in Eq.~\eqref{eq:xi-canon} at the inferred $\Xi_n$, the sign must originate from a topological flip $k\!\to\!-k$.
+
+\paragraph{Weak vs EM shape contrast (same nucleus).}
+With \(\sigma_{p},\sigma_{n}\) locked, compare \(({\rhotwo_{n}}^{(Z)})_{A}/\sigman\) to \(({\rhotwo_{p}}^{(E)})_{A}/\sigmap\),
+\begin{equation}
+\frac{({\rhotwo_{n}}^{(Z)})_{A}}{\sigman}-\frac{({\rhotwo_{p}}^{(E)})_{A}}{\sigmap}
+= \Big(\Xi_{n,A}-\Xi_{p,A}\Big)+2\Big(\frac{1}{\Xi_{n,A}}-\frac{1}{\Xi_{p,A}}\Big),
+\end{equation}
+a pure \emph{shape} diagnostic independent of \(\kappa\).
+
+% ===================================================================
+\section{Physical Origin and Priors for \texorpdfstring{$\kappa$}{kappa} and \texorpdfstring{$\xi(\Xi)$}{xi(Xi)}}
+% ===================================================================
+
+\subsection{Species Constant \texorpdfstring{$\kappa$}{kappa}: What it Measures and Why \texorpdfstring{$\kappa_{n}\approx\kappa_{p}$}{knkp} is Plausible}
+In Canon, the area invariants
+\[
+\sigmap=\kappa_{p}(8\pi\pfs)^{2},\qquad
+\sigman=\kappa_{n}(8\pi\nfs)^{2}
+\]
+factor the \emph{species-dependence} into: (i) a universal Aether-unit ($A_u$) geometry, and (ii) a dimensionless packing/organization efficiency \(\kappa_{X}\) that maps a nucleon’s internal degrees of freedom into a thin toroidal surface at fixed mass-to-magnetic-charge ratio (mchg). Operationally, \(\kappa_{X}\) is the proportionality between the ledger \((8\pi\chi_{X})^{2}\) and the realized surface area \(\sigma_{X}\) in the $A_u$ background.
+
+\paragraph{Isospin-symmetry prior.}
+Proton and neutron form an isospin doublet. In the $A_u$ picture, the \emph{macroscopic} constraints (mchg, thin-surface closure, and $A_u$ curvature) are blind to the interchange \(u\!\leftrightarrow\! d\) up to small isospin-breaking effects. This motivates the \emph{prior}
+\begin{equation}
+\boxed{\ \frac{\kappa_{n}}{\kappa_{p}}=1+\delta_{\mathrm{iso}},\qquad |\delta_{\mathrm{iso}}|\ll 1\ } \label{eq:kappa-prior}
+\end{equation}
+where \(\delta_{\mathrm{iso}}\) encapsulates the efficiency shift induced by different internal organization (e.g., \(udd\) vs \(uud\)) in forming the same $A_u$-compatible thin surface. In Canon we do not reduce \(\delta_{\mathrm{iso}}\) to SI microphysics; instead we \emph{measure} it:
+\[
+\frac{\kappa_{n}}{\kappa_{p}}
+=\frac{\sigman}{\sigmap}\,\Big(\frac{\pfs}{\nfs}\Big)^{\!2}
+\quad\text{(both \(\sigma\) and \(\chi\) are QMU quantities)}.
+\]
+\emph{Prediction ladder:} if experiments find \(\kappa_{n}/\kappa_{p}\neq 1\) at high significance, the $A_u$ packing efficiency is species-sensitive; if \(\kappa_{n}/\kappa_{p}\approx 1\), the isospin prior holds and differences between proton and neutron arise dominantly from shape \(\Xi\).
+
+\paragraph{Energetics prior (variational lower bound).}
+Let \(U_{\mathrm{surf}}[\Sigma_{X}]\) denote the $A_u$ self-energy of the thin surface \(\Sigma_{X}\) at fixed \(\chi_{X}\). For a large class of $A_u$ kernels, minimizing \(U_{\mathrm{surf}}\) at fixed \((8\pi\chi_{X})^{2}\) yields a \emph{species-independent} optimum surface up to boundary terms, hence a common \(\kappa\). Deviations appear as controlled deformations, justifying \eqref{eq:kappa-prior}.
+
+\subsection{Magnetic-Moment Function \texorpdfstring{$\xi(\Xi)$}{xi(Xi)}: Constraints, Signs, and a Derivation Program}
+We introduced the dimensionless closure
+\begin{equation}
+\boxed{\ \frac{\mu_{X}}{{e_{X\max}}^{2}\,\lamC^{2}\,\Fq}=\xi(\Xi_{X})\,\sigma_{X}\ },\qquad X\in\{p,n\},
+\label{eq:xi-closure}
+\end{equation}
+where \(\mu_{X}\) is the dipole moment in QMU and \(\xi(\Xi)\) encodes the effective surface-current pattern on the torus.
+
+\paragraph{Kinematic/geometry constraints on \(\xi(\Xi)\).}
+Any candidate \(\xi\) must satisfy:
+\begin{align}
+&\textbf{(C1) Dimensionless scaling: } \xi(\Xi)\ \text{has no units (Canon).}\\
+&\textbf{(C2) Thin-surface limit: } \xi(\Xi)\ \text{finite for }\Xi\!\searrow\!1\ \text{and as }\Xi\!\nearrow\!\infty.\\
+&\textbf{(C3) Monotonicity shape test: } \text{for fixed flux, toroidal stretching should not flip }\mathrm{sgn}\,\xi.\\
+&\textbf{(C4) Helicity/sign rule: } \mathrm{sgn}\,\mu_{X}=\mathrm{sgn}\big(\mathcal{H}\big)\,\mathrm{sgn}\big(\xi(\Xi_{X})\big)\ \text{with a topology (helicity) indicator }\mathcal{H}.
+\end{align}
+(C4) isolates the physics of the neutron’s negative sign: \emph{either} \(\xi(\Xi)\!<\!0\) at \(\Xi=\Xi_{n}\) for the realized current topology, \emph{or} the helicity flips between species (proton vs neutron) while \(\xi(\Xi)\!>\!0\).
+
+\paragraph{Variational derivation (surface-current quantization).}
+Model the surface current as a superposition of toroidal/poloidal modes with winding indices \((m,n)\):
+\[
+\bm{J}(\theta,\phi)=\sum_{m,n} J_{mn}\,\bm{e}_{mn}(\theta,\phi),\qquad
+\oint_{\mathrm{torus}}\bm{v}\!\cdot\!d\bm{\ell}=2\pi\,k,
+\]
+with a quantized circulation \(k\in\mathbb{Z}\) fixed by $A_u$ coupling and \(\chi_{X}\). Minimize the $A_u$ magnetic self-energy \(U=\tfrac12\!\iint \bm{J}\!\cdot\!\bm{A}\,dA\) over \(J_{mn}\) at fixed \(\sigma\), \(\Xi\), and circulation. The result is a ground-state pattern \(\bm{J}_{\!*}(\Xi)\) whose dipole moment
+\[
+\mu_{X}=\frac{1}{2}\iint \bm{r}\times \bm{J}_{\!*}(\Xi_{X})\,dA
+\]
+delivers \(\xi(\Xi)\) in \eqref{eq:xi-closure}. The \emph{sign} tracks the net helicity of \(\bm{J}_{\!*}\). This program is $A_u$-internal and stays in QMU.
+
+\paragraph{Asymptotic behavior and a practical parametrization.}
+While \(\xi(\Xi)\) must be derived, experiments benefit from a controlled functional family respecting (C1–C4). A minimal, sign-flexible template is
+\begin{equation}
+\xi(\Xi)=\xi_{0}\,\frac{1+\beta/\Xi^{2}}{1+\gamma/\Xi}\,\times\,\mathrm{sgn}(\mathcal{H}),
+\qquad \Xi\ge 1,
+\label{eq:xi-ansatz}
+\end{equation}
+with \(\xi_{0}>0\), and \(\beta,\gamma=\mathcal{O}(1)\). Calibrate \((\xi_{0},\beta,\gamma,\mathrm{sgn}\,\mathcal{H})\) on the proton magnetic sector, then \(\mu_{n}\) is a \emph{prediction} given \((\sigman,\Xi_{n})\), or inversely \(\mu_{n}\) \emph{pins} \(\Xi_{n}\).
+
+\subsection{Clean Measurements and Discriminants}
+\paragraph{Measuring \(\kappa_{n}/\kappa_{p}\).}
+From A/A': obtain \(\widehat{\sigmap}\) and \(\widehat{\sigman}\). With \(\pfs,\nfs\) known in Canon,
+\[
+\boxed{\ \frac{\widehat{\kappa}_{n}}{\widehat{\kappa}_{p}}
+=\frac{\widehat{\sigman}}{\widehat{\sigmap}}
+\Big(\frac{\pfs}{\nfs}\Big)^{\!2}\ }.
+\]
+A statistically significant result \(\neq 1\) falsifies the strict isospin prior and quantifies $A_u$ packing differences.
+
+\paragraph{Pinning (or predicting) \(\Xi_{n}\) with \(\mu_{n}\).}
+With \(\widehat{\sigman}\) locked, rearrange \eqref{eq:xi-closure}:
+\[
+\Xi_{n}=\xi^{-1}\!\Bigg(\frac{\mu_{n}}{\enmaxsq\,\lamC^{2}\,\Fq\,\widehat{\sigman}}\Bigg),
+\]
+using either the derived \(\xi\) or the calibrated ansatz \eqref{eq:xi-ansatz}. Then \(\rhofour_{n}\) is a \emph{prediction} via \eqref{eq:rho4X} (no additional fits).
+
+\paragraph{Sign test for the neutron.}
+If proton calibration yields \(\mathrm{sgn}(\mathcal{H})>0\), a negative neutron moment requires either \(\mathrm{sgn}(\mathcal{H})\to -1\) (topology flip) or a node in \(\xi(\Xi)\) between \(\Xi_{p}\) and \(\Xi_{n}\); both are sharply falsifiable as more small-\(\that\) neutron data arrive.
+
+\paragraph{In-medium extensions at fixed \(\sigma\).}
+Locked \(\kappa_{p,n}\) carry into the medium; weak slopes in nuclei combined with \(\mu_{n}\) trends deliver \(\Xi_{n,A}\) vs \(\Xi_{p,A}\), yielding a \emph{pure shape} contrast independent of \(\kappa\).
+
+\subsection{What a Non-Unity \texorpdfstring{$\kappa_{n}/\kappa_{p}$}{knkp} Would Mean}
+If \(\kappa_{n}/\kappa_{p}\neq 1\) emerges,
+\begin{enumerate}
+\item \textbf{Interpretation:} $A_u$ packing efficiency is species-specific; internal organization (quark/gluon sector, in SM language) affects how mchg constraints project onto a thin surface.
+\item \textbf{Next step (Canon):} promote \(\kappa\) to \(\kappa(\mathcal{H},\text{mode})\), allowing dependence on the ground-state winding \((m,n)\) selected by the $A_u$ variational problem.
+\item \textbf{Immediate prediction:} isotope trends in weak vs EM slopes split according to \(\kappa_{n}\) vs \(\kappa_{p}\), while the geometric bound \(({\rhotwo})^{2}\ge 8\sigma^{2}\) remains intact.
+\end{enumerate}
+
+% ===================================================================
+\section{Systematics, Null Tests, and Falsifiability}
+% ===================================================================
+
+\paragraph{Thin-surface robustness.}
+If data indicate finite thickness or charge non-uniformity, let \(\epsilon\) perturb curvature at \(\mathcal{O}(\that^{2})\) while leaving \(\rhotwo\) intact; fit \((\sigma_{X},\Xi_{X},\epsilon)\) jointly across A/A'/B/C.
+
+\paragraph{Two-photon exchange (TPE) \& operator smoothness.}
+Within small \(\that\), TPE and analogous smooth operator corrections predominantly renormalize curvature; demand stability under alternative prescriptions.
+
+\paragraph{Falsifiability conditions.}
+Any \(\{{\rhotwo_{X}},\sigma_{X}\}\) violating \eqref{eq:reality} falsifies the thin-surface torus for species \(X\). Disagreement between A/A'/B (geometry) and C (spectroscopy/weak) beyond propagated errors falsifies the geometry or the constant-area premise; \eqref{eq:inmediumX} makes the in-medium version equally testable. Recommended thresholds: see Table~\ref{tab:cuts}.
+
+\begin{table}[h]
+\centering
+\caption{Pre-registered stability and falsification thresholds (QMU ledger).}
+\label{tab:cuts}
+\begin{tabular}{@{}ll@{}}
+\toprule
+TPE/operator stability (A, A') & \(\Delta\sigma_{X}/\sigma_{\mathrm{tot}}<0.2\), \(\Delta\Xi_{X}/\sigma_{\mathrm{tot}}<0.2\) under alt. models \\
+Thickness model selection & AIC/BIC: prefer \(\epsilon=0\) unless \(\Delta\mathrm{AIC}>6\) (or \(\Delta\mathrm{BIC}>6\)) \\
+Fit-window stability & Sliding \(\that_{\max}\) changes \(\sigma_{X},\Xi_{X}\) by \(<0.3\,\sigma_{\mathrm{tot}}\) \\
+Falsification (global) & Combined inconsistency \(>5\sigma\) across A/A'/B/C or violation of \eqref{eq:reality} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===================================================================
+\section{QMU Predictions and Decision Table}
+% ===================================================================
+
+\paragraph{Free nucleons (baseline).}
+With \(\sigma_{X}=\kappa_{X}(8\pi\chi_{X})^{2}\) and \(\Xi_{X}\ge 1\),
+\begin{align}
+&\text{Radii:}\quad
+{\Rmaj_{X}}^{2}=\frac{{\rhotwo_{X}}+\sqrt{{\rhotwo_{X}}^{2}-8{\sigma_{X}}^{2}}}{2},
+\quad
+{\rmin_{X}}^{2}=\frac{{\sigma_{X}}^{2}}{{\Rmaj_{X}}^{2}},
+\\
+&\text{Equal-area sphere:}\quad
+\frac{a_{X}}{\lamC}=\sqrt{\pi\,\sigma_{X}}=\sqrt{\pi\,\kappa_{X}}\,(8\pi\chi_{X}),
+\\
+&\text{Spectroscopy/weak:}\quad
+\frac{\Delta f_{\mathrm{fs}}(nS)}{\Fq}=\frac{2}{3}\,\alphaQ^{4}\,\frac{\hat\mu^{3}}{n^{3}}\,
+\sigma_{X}\!\left(\Xi_{X}+\frac{2}{\Xi_{X}}\right) \ \ (\text{operator-appropriate}).
+\end{align}
+
+\paragraph{In-medium (nuclear) nucleons.}
+At fixed \(\sigma_{X}\),
+\begin{equation}
+({\rhotwo_{X}})_{A}=\sigma_{X}\!\left(\Xi_{X,A}+\frac{2}{\Xi_{X,A}}\right),
+\qquad
+\boxed{\,({\rhotwo_{X}})_{A,\min}=2\sqrt{2}\,\sigma_{X}\ \ (\Xi_{X,A}=\sqrt{2})\,}.
+\end{equation}
+Trend toward \(\Xi_{X,A}\to\sqrt{2}\) with density is a concrete APM prediction.
+
+\paragraph{Decision table (conceptual).}
+\begin{itemize}
+\item \({\rhotwo_{X}}^{2}<8{\sigma_{X}}^{2}\): reject thin-surface toroidal model for species \(X\).
+\item A/A'/B consistent, C inconsistent: revise constant-area assumption or operator ledger.
+\item A/A'/B/C consistent: accept \(\widehat{\kappa}_{X}\), publish \((\Rmaj_{X},\rmin_{X})\), proceed to isotope systematics and \(p\)–\(n\) shape contrasts.
+\end{itemize}
+
+% ===================================================================
+\section{Practical Notes for Labs (QMU I/O)}
+% ===================================================================
+
+\begin{enumerate}
+\item \textbf{Data format:} supply \((\that,{G_{E}}^{p},\delta)\), \((\that,{G_{M}}^{n},\delta)\), and weak-channel \((\that,{G_{E}}^{Z},\delta)\) as applicable. No SI units within Canon; ledger conversions are handled upstream.
+\item \textbf{Fit window:} determine \(\that_{\max}\) by verifying stability of \(\{\sigma_{X},\Xi_{X}\}\) under sliding \(\that\)-cuts; ensure \(\mathcal{O}(\that^{3})\) is negligible.
+\item \textbf{Priors:} \(\sigma_{X}>0\), \(\Xi_{X}\ge 1\), \(\epsilon\sim\mathcal{N}(0,\sigma_{\epsilon}^{2})\), and \({\rhotwo_{X}}^{2}\ge 8{\sigma_{X}}^{2}\).
+\item \textbf{Reporting:} publish \(\widehat{\sigma}_{X},\widehat{\Xi}_{X},\Rmaj_{X},\rmin_{X},\widehat{\kappa}_{X}\) and predicted \(\Delta f/\Fq\) (or weak analog) for selected lines.
+\item \textbf{Cross-lab reproducibility:} replicate A and A' on independent setups and C with alternative transitions; require mutual consistency in QMU.
+\end{enumerate}
+
+% -------------------------------------------------------------------
+\subsection*{Data Exchange Box (QMU \texorpdfstring{$\leftrightarrow$}{<->} Lab Interface)}
+\noindent
+We will provide: (i) CSVs listing \(\that\), \({G_{E}}^{p}\), \({G_{M}}^{n}\), \({G_{E}}^{Z}\) with uncertainties and the rule mapping lab \(t\) to \(\that\); (ii) a CSV with \(\Delta f/\Fq\) (or weak analog) for lines used; (iii) a README describing upstream ledger conversions. No SI appears in the manuscript body.
+
+% ===================================================================
+\section{Prediction Register (Canon/QMU log)}
+% ===================================================================
+
+\paragraph{Free nucleons (baseline, once \(\widehat{\kappa}_{p,n}\) are locked).}
+\[
+\textbf{P0: }\ \sigma_X=\widehat{\kappa}_X(8\pi\chi_X)^2,\quad
+\rho_{2,X}=\sigma_X\!\left(\Xi_X+\frac{2}{\Xi_X}\right),\quad
+\rho_{4,X}={\sigma_X}^2\!\left({\Xi_X}^2+6+\frac{3}{{\Xi_X}^2}\right).
+\]
+
+\paragraph{Neutron sign discriminator.}
+\[
+\textbf{P1: }\ \mathrm{sgn}\,\mu_n=\mathrm{sgn}(k)\cdot \mathrm{sgn}\!\Big(\,\Xi_n[\ell_{\theta\theta}-\ell_{\phi\theta}] - \Xi_n^{-1}[\ell_{\phi\phi}-\ell_{\phi\theta}]\,\Big).
+\]
+\emph{In words:} the sign of \(\mu_n\) is set by the competition of toroidal self-inductance \((\ell_{\phi\phi})\), poloidal self-inductance \((\ell_{\theta\theta})\), and their mutual coupling \((\ell_{\phi\theta})\), weighted by the aspect ratio \(\Xi_n\) and the helicity \(k\).
+
+
+\paragraph{In-medium drift (constant area).}
+\[
+\textbf{P2: }\ (\rho_{2,X})_{A}\ge 2\sqrt{2}\,\sigma_X,\quad
+\Xi_{X,A}=\frac{(\rho_{2,X})_{A}}{2\sigma_X}\!\left[1+\sqrt{1-\frac{8{\sigma_X}^2}{(\rho_{2,X})_{A}^{2}}}\right]\ (\ge 1).
+\]
+
+\paragraph{Isotope splitting when \(\kappa_n\neq\kappa_p\).}
+\[
+\textbf{P3: }\ \frac{({\rho_{2,n}}^{(Z)})_{A}}{\sigma_n}-\frac{({\rho_{2,p}}^{(E)})_{A}}{\sigma_p}
+=\Big(\Xi_{n,A}-\Xi_{p,A}\Big)+2\Big({\Xi_{n,A}}^{-1}-{\Xi_{p,A}}^{-1}\Big),
+\]
+while overall scales differ if \(\kappa_n/\kappa_p\neq 1\).
+
+\begin{table}[h]
+\centering
+\caption{Register template for posting with data releases (all QMU).}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Species & Channel & Logged inputs & Derived \(\{\sigma,\Xi\}\) & Posted predictions \\ \midrule
+\(p\) & \(G_E\) & \((\hat t,G_E)\) slope/curv. & \(\widehat{\sigma}_p,\widehat{\Xi}_p\) & \(\Delta f/\Fq,\ \rho_{4,p}\) \\
+\(n\) & \(G_M\) & \((\hat t,G_M)\) slope/curv. & \(\widehat{\sigma}_n,\widehat{\Xi}_n\) & \(\mu_n,\ \rho_{4,n}\) \\
+\(n\) & weak & \((\hat t,{G_E}^{Z})\) slope & \(\Xi_{n,A}\) & sign test (P1), drift (P2) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+% ===================================================================
+\section{Conclusion}
+% ===================================================================
+
+We have presented a complete, QMU-only program to quantify \emph{nucleon} geometry as thin toroidal surfaces with conserved area, anchored directly to the species fine-structure parameters \(\pfs,\nfs\). The invariants \(\sigmap=\kappa_{p}(8\pi\pfs)^{2}\) and \(\sigman=\kappa_{n}(8\pi\nfs)^{2}\) tie species constants to laboratory observables without SI detours. Small-\(\that\) templates supply a two-moment route to the radii; a multi-pronged strategy—proton electric, neutron magnetic, tomography, spectroscopy, and weak probes—delivers cross-checks and falsifiability, while isotope systematics probe in-medium deformations at constant area. With \({\rhotwo}_{\min}=2\sqrt{2}\,\sigma\) at \(\Xi=\sqrt{2}\), explicit \(\sqrt{\kappa}\) in sphere maps, and clarified domains, this submission is a clean, testable Canon/QMU program for both proton and neutron.
+
+\section*{Data and Code Availability}
+The template dataset (\texttt{proton\_low\_that\_template.csv}), analysis script (\texttt{qmu\_starter\_app.py}), and figure assets used in the demonstration are included in the repository accompanying this manuscript. Running the script with \texttt{--assume-w2M 0.90 --assume-w4M 0.90} reproduces the reported numbers exactly. Upon moving to calibrated analyses with public small-$\hat t$ slopes, we will cite the specific data releases and deposit the input CSVs produced by our QMU ledger conversions.
+
+% ===================================================================
+% ACKNOWLEDGMENTS (optional)
+% ===================================================================
+\section*{Acknowledgments}
+We acknowledge ongoing discussions with AI on QMU/APM geometry and the engineering teams preparing QMU-ledger experimental designs.
+
+% ===================================================================
+% APPENDIX A: Numerical Inversion Details
+%===================================================================
+\appendix
+\section{Numerical Inversion of \texorpdfstring{$({\rhotwo_{X}},{\rhofour_{X}})$}{(rho2,rho4)} to \texorpdfstring{$(\sigma_{X},\Xi_{X})$}{(sigma,Xi)}}
+
+Given \({\rhotwo_{X}},{\rhofour_{X}}\), compute \(r_{X}={\rhofour_{X}}/{\rhotwo_{X}}^{2}\). Define
+\[
+f(\Xi)=\frac{\Xi^{2}+6+3/\Xi^{2}}{(\Xi+2/\Xi)^{2}}-r_{X}.
+\]
+\begin{itemize}
+\item Search domain: \(\Xi\in[1,\Xi_{\max}]\) with \(\Xi_{\max}\) chosen so that \(f(\Xi_{\max})<0\) (monotone tail).
+\item Use bisection or safeguarded Newton to find the unique root \(\Xi\ge 1\).
+\item Set \(\sigma_{X}={\rhotwo_{X}}/(\Xi+2/\Xi)\) and recover \({\Rmaj_{X}}^{2},{\rmin_{X}}^{2}\) via \eqref{eq:RrX}.
+\end{itemize}
+This preserves \({\rhotwo_{X}}^{2}\ge 8{\sigma_{X}}^{2}\) automatically and stabilizes curvature-sensitive fits.
+
+% ===================================================================
+% APPENDIX B: First-principles derivation of \xi(\Xi)
+% ===================================================================
+\section{First-principles Canon derivation of \texorpdfstring{$\xi(\Xi)$}{xi(Xi)}}
+\label{app:xi}
+
+We derive the shape function \(\xi(\Xi)\) in the closure
+\begin{equation}
+\boxed{\ \frac{\mu_{X}}{{e_{X\max}}^{2}\,\lamC^{2}\,\Fq}\;=\;\xi(\Xi_{X})\,\sigma_{X}\ },\qquad X\in\{p,n\},
+\label{eq:xi-closure-app}
+\end{equation}
+from an Aether-unit ($A_u$) variational principle for a thin toroidal surface current on the nucleon surface. The result is a \emph{Canon} expression in terms of three geometry kernels that can be computed once for all experiments and then re-used.
+
+% ----------------------------
+\subsection{Geometry and current basis on a thin torus}
+We parameterize the torus of major radius \(R\) and minor radius \(r\) by angles \((\theta,\phi)\in[0,2\pi)\times[0,2\pi)\).
+In QMU variables,
+\[
+\Rmaj=\frac{R}{\lamC},\quad \rmin=\frac{r}{\lamC},\quad \Xi=\frac{\Rmaj}{\rmin}\ge 1,\quad \sigma=\Rmaj\,\rmin.
+\]
+Let \(\bm{e}_{\phi}\) (toroidal) and \(\bm{e}_{\theta}\) (poloidal) be the tangent unit fields. A general smooth surface current density is decomposed as
+\begin{equation}
+\bm{K}(\theta,\phi)\;=\;K_{\phi}(\theta,\phi)\,\bm{e}_{\phi}
+\;+\;K_{\theta}(\theta,\phi)\,\bm{e}_{\theta}.
+\end{equation}
+For the ground state at fixed circulation (below) only the \((m,n)=(0,1)\) and \((1,0)\) harmonic envelopes are needed to leading order in thickness; we thus write
+\begin{equation}
+K_{\phi}(\theta)\simeq \frac{I_{\phi}}{2\pi r_{\rm eff}(\theta)},\qquad
+K_{\theta}(\phi)\simeq \frac{I_{\theta}}{2\pi R_{\rm eff}},
+\label{eq:K-effective}
+\end{equation}
+where \(I_{\phi}\) and \(I_{\theta}\) are the \emph{net} toroidal and poloidal currents (QMU currents), and \(R_{\rm eff},r_{\rm eff}\) are geometry factors satisfying \(R_{\rm eff}/\lamC\to \Rmaj\) and \(r_{\rm eff}/\lamC\to \rmin\) in the thin-surface limit. All results below depend on \(\Xi\) only, through kernels we now define.
+
+% ----------------------------
+\subsection{Constraints: circulation quantization in \texorpdfstring{$A_u$}{Au}}
+In Canon, the $A_u$ imposes a quantized circulation along any primitive closed path \(\mathcal{C}_{m,n}\) with \(m\) poloidal and \(n\) toroidal windings:
+\begin{equation}
+\oint_{\mathcal{C}_{m,n}}\!\bm{v}\cdot d\bm{\ell}\;=\;2\pi\,k,\qquad k\in\mathbb{Z}.
+\label{eq:quantization}
+\end{equation}
+Mapping \(\bm{v}\) to surface current through $A_u$ constitutive relations fixes one linear constraint between \(I_{\phi}\) and \(I_{\theta}\). Without loss of generality we choose the primitive helicity \((m,n)=(1,1)\), giving
+\begin{equation}
+I_{\phi}+I_{\theta}\;=\;I_{*}\;,\qquad I_{*}\equiv k\,I_{0},
+\label{eq:constraint}
+\end{equation}
+with \(I_{0}\) a universal $A_u$ current quantum. In \emph{dimensionless} QMU variables we set
+\[
+\tilde I_{\phi}\equiv \frac{I_{\phi}}{{e_{X\max}}^{2}\Fq},\quad
+\tilde I_{\theta}\equiv \frac{I_{\theta}}{{e_{X\max}}^{2}\Fq},\quad
+\tilde I_{*}\equiv \frac{I_{*}}{{e_{X\max}}^{2}\Fq}=k\,\tilde I_{0},\quad \tilde I_{0}\in\mathbb{R}_{+},
+\]
+so the constraint reads \(\tilde I_{\phi}+\tilde I_{\theta}=\tilde I_{*}\).
+
+% ----------------------------
+\subsection{Energy functional and geometry kernels}
+At small thickness, the $A_u$ magnetic self-energy of a surface current admits the quadratic form
+\begin{equation}
+\mathcal{U}(\tilde I_{\phi},\tilde I_{\theta}\,;\,\Xi)
+=\frac{1}{2}\Big[\,\ell_{\phi\phi}(\Xi)\,\tilde I_{\phi}^{2}\;+\;\ell_{\theta\theta}(\Xi)\,\tilde I_{\theta}^{2}\;+\;2\,\ell_{\phi\theta}(\Xi)\,\tilde I_{\phi}\tilde I_{\theta}\,\Big],
+\label{eq:Uquad}
+\end{equation}
+where the \emph{dimensionless} kernels \(\ell_{\phi\phi},\ell_{\theta\theta},\ell_{\phi\theta}\) encode the $A_u$ Green kernel integrated over the torus geometry. They are smooth, positive, and depend only on \(\Xi\). (They can be tabulated numerically once for all \(\Xi\).)
+
+\paragraph{Variational problem.}
+Minimize \(\mathcal{U}\) subject to the linear constraint \eqref{eq:constraint}. Introducing a Lagrange multiplier \(\lambda\) for \(\tilde I_{\phi}+\tilde I_{\theta}-\tilde I_{*}=0\), stationarity gives
+\begin{align}
+\ell_{\phi\phi}\,\tilde I_{\phi}+\ell_{\phi\theta}\,\tilde I_{\theta}&=\lambda,\\
+\ell_{\phi\theta}\,\tilde I_{\phi}+\ell_{\theta\theta}\,\tilde I_{\theta}&=\lambda,\\
+\tilde I_{\phi}+\tilde I_{\theta}&=\tilde I_{*}.
+\end{align}
+Solving, the minimizing currents are
+\begin{equation}
+\boxed{\
+\tilde I_{\phi}^{*}=\frac{\ell_{\theta\theta}-\ell_{\phi\theta}}{\ell_{\phi\phi}+\ell_{\theta\theta}-2\ell_{\phi\theta}}\ \tilde I_{*},\qquad
+\tilde I_{\theta}^{*}=\frac{\ell_{\phi\phi}-\ell_{\phi\theta}}{\ell_{\phi\phi}+\ell_{\theta\theta}-2\ell_{\phi\theta}}\ \tilde I_{*}\ }.
+\label{eq:Istar}
+\end{equation}
+The denominator \(\Delta(\Xi)\equiv \ell_{\phi\phi}+\ell_{\theta\theta}-2\ell_{\phi\theta}>0\) by convexity.
+
+% ----------------------------
+\subsection{Magnetic dipole moment and the shape function}
+The \emph{dimensionless} dipole along the symmetry axis (\(z\)) in QMU is
+\begin{equation}
+\frac{\mu_{X}}{{e_{X\max}}^{2}\,\lamC^{2}\,\Fq}
+=\underbrace{c_{\phi}(\Xi)\,\tilde I_{\phi}}_{\text{toroidal loop}}\;-\;\underbrace{c_{\theta}(\Xi)\,\tilde I_{\theta}}_{\text{helical/poloidal correction}},
+\label{eq:mu-dimless}
+\end{equation}
+where \(c_{\phi}(\Xi)\) captures the loop-area leverage and \(c_{\theta}(\Xi)\) the (geometry-suppressed) poloidal/helical contribution. In the thin-limit one finds
+\begin{equation}
+c_{\phi}(\Xi)=\pi\,\frac{{\Rmaj}^{2}}{\sigma}=\pi\,\Xi,\qquad
+c_{\theta}(\Xi)=\pi\,\frac{{\rmin}^{2}}{\sigma}=\frac{\pi}{\Xi}.
+\label{eq:cphis}
+\end{equation}
+Substituting \eqref{eq:Istar} into \eqref{eq:mu-dimless} and using \(\tilde I_{*}=k\,\tilde I_{0}\) gives
+\begin{equation}
+\frac{\mu_{X}}{{e_{X\max}}^{2}\,\lamC^{2}\,\Fq}
+=\Bigg[\ \pi\,\Xi\ \frac{\ell_{\theta\theta}-\ell_{\phi\theta}}{\Delta(\Xi)}
+\;-\;\frac{\pi}{\Xi}\ \frac{\ell_{\phi\phi}-\ell_{\phi\theta}}{\Delta(\Xi)}\ \Bigg]\ (k\,\tilde I_{0}).
+\label{eq:mu-shape}
+\end{equation}
+Comparing with the closure \eqref{eq:xi-closure-app} \emph{at fixed} \(\sigma\) yields the \textbf{Canon shape function}
+\begin{equation}
+\boxed{\
+\xi(\Xi)\;=\; \pi\,k\,\tilde I_{0}\ \frac{ \ \Xi\,[\ell_{\theta\theta}(\Xi)-\ell_{\phi\theta}(\Xi)]\ -\ \Xi^{-1}[\ell_{\phi\phi}(\Xi)-\ell_{\phi\theta}(\Xi)]\ }{\ \ell_{\phi\phi}(\Xi)+\ell_{\theta\theta}(\Xi)-2\ell_{\phi\theta}(\Xi)\ }\ .}
+\label{eq:xi-canon}
+\end{equation}
+\emph{Sign rule:} the overall sign of \(\xi\) is \(\mathrm{sgn}(k)\) times the sign of the bracket. Thus the neutron’s negative moment is achieved either by a helicity flip \(k\to -k\) or by the bracket changing sign between \(\Xi_{p}\) and \(\Xi_{n}\) (a pure shape/topology effect).
+
+% ----------------------------
+\subsection{Asymptotics and regularity}
+The kernels admit smooth thin-torus asymptotics:
+\[
+\ell_{\phi\phi}(\Xi)=A_{\phi}\ln\Xi+B_{\phi}+o(1),\quad
+\ell_{\theta\theta}(\Xi)=A_{\theta}\ln\Xi+B_{\theta}+o(1),\quad
+\ell_{\phi\theta}(\Xi)=A_{\times}+o(1),
+\]
+with \(A_{\phi},A_{\theta},A_{\times}>0\). Inserting into \eqref{eq:xi-canon} gives
+\begin{align}
+\Xi\to\infty:&\quad \xi(\Xi)=\pi\,k\,\tilde I_{0}\ \frac{(A_{\theta}-A_{\times})\,\Xi}{A_{\phi}+A_{\theta}-2A_{\times}} \ \big[1+o(1)\big],\\
+\Xi\searrow 1:&\quad \xi(\Xi)=\pi\,k\,\tilde I_{0}\ \frac{(B_{\theta}-B_{\times})-(B_{\phi}-B_{\times})}{(B_{\phi}+B_{\theta}-2B_{\times})}\ +\ \mathcal{O}(\Xi-1),
+\end{align}
+so \(\xi\) is linear in \(\Xi\) at large aspect ratio and finite at \(\Xi=1\). This obeys the constraints (C1–C3) in the main text.
+
+% ----------------------------
+\subsection{Computation and calibration protocol}
+\paragraph{Step 1 (kernel tabulation).}
+Compute \(\ell_{\phi\phi}(\Xi),\ \ell_{\theta\theta}(\Xi),\ \ell_{\phi\theta}(\Xi)\) by integrating the $A_u$ vector-potential Green kernel over the torus surface with basis currents aligned with \(\bm{e}_{\phi}\) and \(\bm{e}_{\theta}\). Store a spline over \(\Xi\in[1,10]\) (or desired range).
+
+\paragraph{Step 2 (fix the current quantum).}
+Calibrate \(\tilde I_{0}\) and the helicity integer \(k\) on the \emph{proton magnetic sector}: use \(\{\widehat{\sigma}_{p},\widehat{\Xi}_{p}\}\) from Prong~A, the measured \(\mu_{p}\), and \eqref{eq:xi-canon} to solve for \(k\,\tilde I_{0}\).
+
+\paragraph{Step 3 (neutron prediction or inversion).}
+With \(k\,\tilde I_{0}\) fixed, \eqref{eq:xi-canon} produces a \emph{parameter-free} \(\xi(\Xi)\). Then either
+(i) \textbf{predict} \(\mu_{n}\) from \(\{\widehat{\sigma}_{n},\widehat{\Xi}_{n}\}\) via \eqref{eq:xi-closure-app}, or
+(ii) \textbf{invert} \(\Xi_{n}\) from the measured \(\mu_{n}\) (and \(\widehat{\sigma}_{n}\)) and feed \(\Xi_{n}\) back into the moment template to predict \(\rhofour_{n}\).
+
+\paragraph{Step 4 (sign discrimination).}
+If the proton calibration prefers \(k>0\) but the neutron moment is negative, then either
+(a) \(\Xi_{n}\) lies in a shape window where the bracket in \eqref{eq:xi-canon} is negative, or
+(b) the neutron occupies \(k<0\) (topology flip). Parity-violating small-\(\that\) measurements (weak slopes) distinguish (a) vs (b) by constraining \(\Xi_{n}\) independently.
+
+% ----------------------------
+\subsection{Minimal closed form for quick use}
+For fast phenomenology, replacing the kernels by the leading thin-torus terms gives
+\begin{equation}
+\xi(\Xi)\;\approx\;\pi\,k\,\tilde I_{0}\ \frac{ (A_{\theta}-A_{\times})\,\Xi\ -\ (A_{\phi}-A_{\times})/\Xi }{ A_{\phi}+A_{\theta}-2A_{\times} },
+\label{eq:xi-minimal}
+\end{equation}
+which is of the intuitive form \(\xi(\Xi)=\mathcal{C}_{1}\,\Xi-\mathcal{C}_{2}/\Xi\). This \emph{first-principles} expression:
+(i) is dimensionless, (ii) is finite at \(\Xi=1\), (iii) is linear for \(\Xi\gg 1\), and (iv) carries the correct sign structure through \(k\) and the geometry bracket.
+
+\paragraph{Connection to the practical ansatz.}
+Matching \eqref{eq:xi-minimal} to the practical template in the main text,
+\(\xi(\Xi)=\xi_{0}\,(1+\beta/\Xi^{2})/(1+\gamma/\Xi)\times \mathrm{sgn}(\mathcal{H})\),
+amounts to the identifications
+\[
+\xi_{0}\ \leftrightarrow\ \pi\,|k|\,\tilde I_{0}\,\frac{A_{\theta}-A_{\times}}{A_{\phi}+A_{\theta}-2A_{\times}},
+\qquad
+\frac{\mathcal{C}_{2}}{\mathcal{C}_{1}}\ \leftrightarrow\ \frac{A_{\phi}-A_{\times}}{A_{\theta}-A_{\times}},
+\qquad
+\mathrm{sgn}(\mathcal{H})=\mathrm{sgn}(k).
+\]
+Thus the ansatz inherits a Canon meaning and can be kept as a fast surrogate until the full kernels are tabulated.
+
+% ----------------------------
+\subsection{Summary box}
+\begin{equation*}
+\fbox{\parbox{0.93\linewidth}{
+\textbf{Canon result:} The magnetic-moment shape function is
+\[
+\xi(\Xi)\;=\; \pi\,k\,\tilde I_{0}\ \frac{ \ \Xi\,[\ell_{\theta\theta}(\Xi)-\ell_{\phi\theta}(\Xi)]\ -\ \Xi^{-1}[\ell_{\phi\phi}(\Xi)-\ell_{\phi\theta}(\Xi)]\ }{\ \ell_{\phi\phi}(\Xi)+\ell_{\theta\theta}(\Xi)-2\ell_{\phi\theta}(\Xi)\ }\!,
+\]
+with geometry kernels \(\ell_{\cdot\cdot}(\Xi)\) defined by $A_u$ Green-kernel integrals on the torus. \(\tilde I_{0}\) and the helicity integer \(k\) are fixed on the proton magnetic sector once, then reused to \emph{predict} or \emph{invert} the neutron. The neutron’s negative moment emerges either from a helicity flip \(k\to -k\) or from the bracket changing sign at the neutron’s \(\Xi\).
+}}
+\end{equation*}
+
+% ===================================================================
+% APPENDIX C: Kernel cookbook for \ell_{\cdot\cdot}(\Xi)
+% ===================================================================
+\section{Kernel cookbook: geometry, kernels, and practical tabulation}
+\label{app:kernel}
+
+This appendix gives explicit Canon/QMU formulas for the geometry kernels
+\(\ell_{\phi\phi}(\Xi)\), \(\ell_{\theta\theta}(\Xi)\), and \(\ell_{\phi\theta}(\Xi)\)
+appearing in the quadratic energy \eqref{eq:Uquad} and the Canon shape
+function \eqref{eq:xi-canon}. Everything is dimensionless and SI-free.
+
+\subsection{Torus geometry and surface calculus (QMU variables)}
+We parameterize the thin torus by \((\theta,\phi)\in[0,2\pi)\times[0,2\pi)\).
+Let \(\Rmaj\equiv R/\lamC\), \(\rmin\equiv r/\lamC\), and \(\Xi\equiv \Rmaj/\rmin\ge 1\), with
+\(\sigma=\Rmaj\,\rmin\) the leng\(^2\) invariant.
+
+\paragraph{Embedding and metric.}
+\begin{align}
+\bm{r}(\theta,\phi)
+&=\lamC\Big[(\Rmaj+\rmin\cos\theta)\,\cos\phi,\ (\Rmaj+\rmin\cos\theta)\,\sin\phi,\ \rmin\sin\theta\Big],\\
+\bm{r}_{\theta}&=\partial_{\theta}\bm{r}=\lamC\big[-\rmin\sin\theta\cos\phi,\ -\rmin\sin\theta\sin\phi,\ \rmin\cos\theta\big],\\
+\bm{r}_{\phi}&=\partial_{\phi}\bm{r}=\lamC\big[-(\Rmaj+\rmin\cos\theta)\sin\phi,\ (\Rmaj+\rmin\cos\theta)\cos\phi,\ 0\big],\\
+g_{\theta\theta}&=\bm{r}_{\theta}\!\cdot\!\bm{r}_{\theta}=\lamC^{2}{\rmin}^{2},\quad
+g_{\phi\phi}=\bm{r}_{\phi}\!\cdot\!\bm{r}_{\phi}=\lamC^{2}(\Rmaj+\rmin\cos\theta)^{2},\quad
+g_{\theta\phi}=0,\\
+dA&=\sqrt{g}\,d\theta\,d\phi=\lamC^{2}\,\rmin\,(\Rmaj+\rmin\cos\theta)\,d\theta\,d\phi.
+\end{align}
+
+\paragraph{Orthonormal tangents.}
+\[
+\bm{e}_{\theta}=\frac{\bm{r}_{\theta}}{\|\bm{r}_{\theta}\|},\qquad
+\bm{e}_{\phi}=\frac{\bm{r}_{\phi}}{\|\bm{r}_{\phi}\|},\qquad
+\|\bm{r}_{\theta}\|=\lamC\rmin,\ \ \|\bm{r}_{\phi}\|=\lamC(\Rmaj+\rmin\cos\theta).
+\]
+
+\subsection{Surface-current basis and normalization}
+We model \emph{uniform} tangential surface-current densities along the two principal directions:
+\begin{equation}
+\bm{K}_{\phi}(\theta,\phi)=\frac{\tilde I_{\phi}}{2\pi}\,\frac{1}{\lamC\,\rmin}\,\bm{e}_{\phi},\qquad
+\bm{K}_{\theta}(\theta,\phi)=\frac{\tilde I_{\theta}}{2\pi}\,\frac{1}{\lamC\,(\Rmaj+\rmin\cos\theta)}\,\bm{e}_{\theta}.
+\label{eq:K-basis}
+\end{equation}
+Here \(\tilde I_{\phi,\theta}\) are \emph{dimensionless} currents
+\(\tilde I_{\alpha}\equiv I_{\alpha}/({e_{X\max}}^{2}\Fq)\), so that all energies below are dimensionless. The prefactors ensure that \(\int K_{\phi}\,\|\bm{r}_{\phi}\|\,d\phi/(2\pi)=\tilde I_{\phi}\) and \(\int K_{\theta}\,\|\bm{r}_{\theta}\|\,d\theta/(2\pi)=\tilde I_{\theta}\).
+
+\subsection{\texorpdfstring{$A_u$}{Au} Green kernel and quadratic energy}
+Let \(\mathcal{G}(u)\) be the \emph{dimensionless} $A_u$ vector-potential Green kernel as a function of the dimensionless separation
+\[
+u\;=\;\frac{\|\bm{r}(\theta,\phi)-\bm{r}(\theta',\phi')\|}{\lamC}.
+\]
+Examples used for tests (pick one and hold fixed across analyses):
+\[
+\text{Coulomb-like: }\ \mathcal{G}(u)=\frac{1}{4\pi\,u},\qquad
+\text{Yukawa-like: }\ \mathcal{G}_{\zeta}(u)=\frac{e^{-\zeta u}}{4\pi\,u},\ \ \zeta>0.
+\]
+The \emph{dimensionless} magnetic self-energy of a surface current \(\bm{K}\) is
+\begin{equation}
+\mathcal{U}[\bm{K}]
+=\frac{1}{2}\iint \Big(\bm{K}(\theta,\phi)\cdot \bm{K}(\theta',\phi')\Big)\,
+\mathcal{G}\!\left(\frac{\|\bm{r}-\bm{r}'\|}{\lamC}\right)\,
+\frac{dA\,dA'}{\lamC^{2}}.
+\label{eq:U-master}
+\end{equation}
+Inserting the basis currents \eqref{eq:K-basis} and integrating defines the kernels \(\ell_{\alpha\beta}(\Xi)\) through
+\(\mathcal{U}=\tfrac12\big(\ell_{\phi\phi}\tilde I_{\phi}^{2}+\ell_{\theta\theta}\tilde I_{\theta}^{2}+2\ell_{\phi\theta}\tilde I_{\phi}\tilde I_{\theta}\big)\).
+
+\subsection{Explicit kernel integrals (dimensionless, QMU)}
+Write \(C(\theta)\equiv \Rmaj+\rmin\cos\theta=\rmin(\Xi+\cos\theta)\) and similarly \(C'(\theta')\).
+Define the dimensionless chord distance
+\begin{align}
+u^{2}(\theta,\phi;\theta',\phi')
+&=\frac{\|\bm{r}-\bm{r}'\|^{2}}{\lamC^{2}}
+=\big[C(\theta)\cos\phi-C'(\theta')\cos\phi'\big]^{2}
++\big[C(\theta)\sin\phi-C'(\theta')\sin\phi'\big]^{2}\nonumber\\
+&\quad+\big[\rmin\sin\theta-\rmin\sin\theta'\big]^{2}\nonumber\\
+&=C(\theta)^{2}+C'(\theta')^{2}-2\,C(\theta)C'(\theta')\cos(\phi-\phi')+\rmin^{2}(\sin\theta-\sin\theta')^{2}.
+\end{align}
+The area elements are \(dA=\lamC^{2}\,\rmin\,C(\theta)\,d\theta\,d\phi\) and similarly for \(dA'\).
+
+\paragraph{(i) Toroidal–toroidal kernel \(\ell_{\phi\phi}(\Xi)\).}
+\begin{align}
+\ell_{\phi\phi}(\Xi)
+&=\frac{1}{(2\pi)^{2}}\int_{0}^{2\pi}\!\!\!\int_{0}^{2\pi}\!\!\!\int_{0}^{2\pi}\!\!\!\int_{0}^{2\pi}
+\frac{1}{{\rmin}^{2}}\,
+\underbrace{\big(\bm{e}_{\phi}\cdot\bm{e}_{\phi'}\big)}_{\cos(\phi-\phi')}
+\,\mathcal{G}\!\big(u(\theta,\phi;\theta',\phi')\big)\,
+\rmin C\,\rmin C'\, d\theta\,d\phi\,d\theta'\,d\phi'\nonumber\\
+&=\frac{1}{(2\pi)^{2}}\int d\theta\,d\theta'\,d\phi\,d\phi'\,
+\cos(\phi-\phi')\,
+\mathcal{G}\!\big(u\big)\, C(\theta) C(\theta').
+\label{eq:lphiphi}
+\end{align}
+Using symmetry, one angle can be reduced by setting \(\varphi\equiv \phi-\phi'\) and integrating \(\phi'\) trivially (producing a \(2\pi\) factor).
+
+\paragraph{(ii) Poloidal–poloidal kernel \(\ell_{\theta\theta}(\Xi)\).}
+\begin{align}
+\ell_{\theta\theta}(\Xi)
+&=\frac{1}{(2\pi)^{2}}\iint \frac{1}{C\,C'}\,
+\underbrace{\big(\bm{e}_{\theta}\cdot\bm{e}_{\theta'}\big)}_{\cos(\theta-\theta')+\sin(\theta)\sin(\theta')\cos(\phi-\phi')}\,
+\mathcal{G}(u)\, C C'\, d\theta\,d\phi\,d\theta'\,d\phi'
+\nonumber\\
+&=\frac{1}{(2\pi)^{2}}\iint \big(\cos(\theta-\theta')+\sin\theta\sin\theta'\cos(\phi-\phi')\big)\,\mathcal{G}(u)\, d\theta\,d\phi\,d\theta'\,d\phi'.
+\label{eq:lthetatheta}
+\end{align}
+Here the \((C C')\) factors from the area elements cancel the normalization factors from the currents.
+
+\paragraph{(iii) Mixed kernel \(\ell_{\phi\theta}(\Xi)\).}
+\begin{align}
+\ell_{\phi\theta}(\Xi)
+&=\frac{1}{(2\pi)^{2}}\iint
+\frac{1}{\rmin\,C'}\,
+\underbrace{\big(\bm{e}_{\phi}\cdot\bm{e}_{\theta'}\big)}_{\sin(\phi-\phi')\sin\theta'}
+\,\mathcal{G}(u)\,\rmin C\,C' d\theta\,d\phi\,d\theta'\,d\phi'\nonumber\\
+&=\frac{1}{(2\pi)^{2}}\iint \sin(\phi-\phi')\,\sin\theta'\,
+\mathcal{G}(u)\, C(\theta) \, d\theta\,d\phi\,d\theta'\,d\phi'.
+\label{eq:lphitheta}
+\end{align}
+The explicit dot product simplifies to a factor \(\sin(\phi-\phi')\,\sin\theta'\) in the orthonormal basis.
+
+\paragraph{Practical symmetry reductions.}
+Use \(\varphi=\phi-\phi'\) and integrate \(\phi'\) to remove one angle:
+\[
+\iint_{[0, 2\pi]^2} F(\phi-\phi')\,d\phi\,d\phi' = 2\pi \int_{0}^{2\pi} F(\varphi)\,d\varphi.
+\]
+All kernels then become triple integrals over \((\theta,\theta',\varphi)\).
+
+\subsection{Thin-surface regularization and convergence}
+The kernels are finite for \(\Xi\ge 1\) with the Coulomb-like \(\mathcal{G}(u)=1/(4\pi u)\) once the torus self-interaction is interpreted in the principal-value (PV) sense. Numerically:
+\begin{itemize}
+\item Subtract–add a local singular piece: replace \(\mathcal{G}(u)\to \mathcal{G}(u)-\mathcal{G}_{\rm loc}(u)\) inside the integral and add back the analytic \(\int\mathcal{G}_{\rm loc}\) piece.
+\item A simple and effective local kernel is \(\mathcal{G}_{\rm loc}(u)=1/(4\pi\sqrt{u^{2}+\varepsilon^{2}})\) with \(\varepsilon\sim 10^{-4}\)–\(10^{-3}\); verify \(\varepsilon\)-independence of \(\ell_{\cdot\cdot}\) in the limit.
+\item Alternatively, adopt the Yukawa-like \(\mathcal{G}_{\zeta}\) with small \(\zeta\) as an IR/UV regulator and take \(\zeta\to 0^{+}\) after tabulation checks.
+\end{itemize}
+
+\subsection{Numerical quadrature (recommended pipeline)}
+\begin{enumerate}
+\item \textbf{Variable changes.} Use \(\theta=\pi(2x-1)\), \(\theta'=\pi(2y-1)\), \(\varphi=2\pi z\) with \(x,y,z\in[0,1]\).
+\item \textbf{Quadrature.} Gauss–Legendre in \(x,y\) (order \(N_{\theta}\sim 64\)–\(128\)) and periodic trapezoid in \(z\) (order \(N_{\varphi}\sim 256\)–\(512\)).
+\item \textbf{Caching.} Precompute \(C(\theta),\sin\theta,\cos\theta\) grids; reuse in all three kernels.
+\item \textbf{Symmetry.} Exploit even/odd symmetries in \(\varphi\) (\(\cos\varphi\), \(\sin\varphi\)) to halve the grid and reduce cancellation error.
+\item \textbf{Validation.} Check (i) positivity: \(\ell_{\phi\phi},\ell_{\theta\theta}>0\); (ii) convexity: \(\Delta(\Xi)=\ell_{\phi\phi}+\ell_{\theta\theta}-2\ell_{\phi\theta}>0\); (iii) smoothness vs \(\Xi\).
+\item \textbf{Asymptotics.} Fit \(\ell_{\cdot\cdot}(\Xi)\) to \(A\ln\Xi+B\) for \(\Xi\gtrsim 5\) and verify consistency with the Appendix-B asymptotics.
+\item \textbf{Spline.} Store monotone cubic splines of \(\ell_{\cdot\cdot}(\Xi)\) over \(\Xi\in[1,10]\) (or desired range).
+\end{enumerate}
+
+\subsection{Closed-form thin-torus check (sanity test)}
+For \(\Xi\gg 1\) and Coulomb-like \(\mathcal{G}\), the torus approaches a circular loop of radius \(\Rmaj\) with a co-axial thin filament. Then
+\[
+\ell_{\phi\phi}(\Xi)\sim A_{\phi}\ln\Xi+B_{\phi},\quad
+\ell_{\theta\theta}(\Xi)\sim A_{\theta}\ln\Xi+B_{\theta},\quad
+\ell_{\phi\theta}(\Xi)\sim A_{\times}+o(1),
+\]
+with \(A_{\phi}\approx A_{\theta}\) and \(A_{\times}\) a constant. Plugging these into \eqref{eq:xi-canon} reproduces the linear asymptote
+\(\xi(\Xi)\sim \mathcal{C}_{1}\Xi-\mathcal{C}_{2}/\Xi\) given in \eqref{eq:xi-minimal}.
+
+\subsection{End-to-end recipe (one-time computation)}
+\begin{enumerate}
+\item Choose and \emph{fix} the $A_u$ kernel \(\mathcal{G}\) (Coulomb-like vs Yukawa-like) for the entire analysis program.
+\item Tabulate \(\ell_{\phi\phi},\ell_{\theta\theta},\ell_{\phi\theta}\) on a grid of \(\Xi\) with the quadrature above; publish the tables/splines as a QMU resource.
+\item Calibrate \(k\,\tilde I_{0}\) on the proton magnetic sector using \(\{\widehat{\sigma}_{p},\widehat{\Xi}_{p},\mu_{p}\}\) and \eqref{eq:xi-canon}.
+\item With \(k\,\tilde I_{0}\) fixed, \emph{predict} or \emph{invert} the neutron geometry/moment as in Appendix~B, then propagate to \(\rhofour_{n}\) via \eqref{eq:rho4X}.
+\end{enumerate}
+
+\subsection{Minimal pseudo-code (dimensionless)}
+\begin{verbatim}
+for Xi in Xi_grid:
+  R = Xi * r
+  # Choose r=1 without loss of generality; all results depend on Xi only.
+  # Precompute theta, theta', varphi grids and C = R + r*cos(theta)
+  lpp = ltt = lpt = 0
+  for theta in grid_theta:
+    C  = R + cos(theta)
+    sT = sin(theta)
+    for theta_p in grid_theta:
+      Cp  = R + cos(theta_p)
+      sTp = sin(theta_p)
+      for varphi in grid_varphi:
+        # chord distance u (dimensionless)
+        u2 = C*C + Cp*Cp - 2*C*Cp*cos(varphi) + (sT - sTp)*(sT - sTp)
+        u  = sqrt(u2)
+        G  = kernel(u)  # e.g. 1/(4*pi*u) with regulator near u=0
+        # contributions
+        lpp += cos(varphi) * G * C * Cp
+        ltt += (cos(theta - theta_p) + sT*sTp*cos(varphi)) * G
+        lpt += sin(varphi) * sTp * G * C
+  # normalize by (2*pi)^2 and weights
+  lpp /= (2*pi)^2; ltt /= (2*pi)^2; lpt /= (2*pi)^2
+  save(Xi, lpp, ltt, lpt)
+\end{verbatim}
+
+\paragraph{Note.}
+We set \(r=1\) in the pseudo-code because all kernels depend only on \(\Xi=R/r\) after factoring \(\lamC\); this is the QMU scaling. When using the kernels in \eqref{eq:xi-canon}, supply the physical \(\Xi\) inferred from data.
+
+\subsection{Deliverables for experimental teams}
+Publish (i) the kernel tables \(\ell_{\cdot\cdot}(\Xi)\) with interpolation code,
+(ii) the calibrated constant \(k\,\tilde I_{0}\) (with uncertainty), and (iii) a short example that takes \((\sigma_{X},\Xi_{X})\) to \(\mu_{X}\) via \eqref{eq:xi-closure-app}+\eqref{eq:xi-canon}, and back again (inversion). All quantities remain in Canon/QMU throughout.
+
+% ===================================================================
+% REFERENCES (Canon links)
+% ===================================================================
+\section*{References and Ledger Resources}
+\begin{itemize}
+\item Aether Physics Model (APM) constants and units in QMU, including \( \pfs=\ee/(8\pi\,\epmaxsq)\), \( \nfs=\ee/(8\pi\,\enmaxsq)\): \href{https://sota.aetherwizard.com/constants#fine_structure}{sota.aetherwizard.com/constants\#fine\_structure}.
+\item APM angular-momentum geometry and Aether unit background: \href{https://sota.aetherwizard.com/angular-momentum}{sota.aetherwizard.com/angular-momentum}.
+\end{itemize}
+
+\end{document}

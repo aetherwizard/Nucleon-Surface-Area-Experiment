@@ -1,0 +1,22 @@
+\section*{Minimal Starter Application (QMU)}
+\noindent We include a lightweight application to help labs (and readers) reproduce the small-\(\hat t\) analysis in QMU without SI detours. The bundle provides:
+\begin{enumerate}
+\item a CSV template for low-\(\hat t\) proton inputs (\texttt{data\_templates/proton\_low\_that\_template.csv}),
+\item a placeholder operator-weight table (\texttt{data\_templates/weights\_placeholder.csv}) to be replaced by the fixed \(A_u\) kernel,
+\item a Python script (\texttt{code/qmu\_starter\_app.py}) that fits slopes \(s_E,s_M\), reports \(\rho_{2}\) and \(\mathcal R_2^{(p)}\), and outputs the admissible \(\sigma\) band via \(\rho_2^2\ge 8\sigma^2\),
+\item a reference plot of \(r(\Xi)=\rho_4/\rho_2^2\) with its minimum at \(\Xi=\sqrt{2}\) (Fig.~\ref{fig:r-of-xi}).
+\end{enumerate}
+\noindent\textbf{Usage.} After placing public proton data (already converted to QMU) into a CSV with columns \(\{\hat t,G_E^p,\delta G_E^p,G_M^p,\delta G_M^p\}\), run:
+\begin{verbatim}
+python qmu_starter_app/code/qmu_starter_app.py \
+  --data my_proton_data.csv \
+  --weights qmu_starter_app/data_templates/weights_placeholder.csv
+\end{verbatim}
+If a tabulated \(w_2^{(M)}(\zeta)\) is not yet available, supply a working value via \texttt{--assume-w2M}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.65\linewidth]{../figures/feasible_r_of_Xi.png}
+  \caption{Feasible curvature ratio \(r(\Xi)\) for a thin-surface torus. The minimum occurs at \(\Xi=\sqrt{2}\), consistent with the discriminant bound.}
+  \label{fig:r-of-xi}
+\end{figure}
